@@ -117,15 +117,19 @@ details.alt ul{margin:8px 0 0;padding-left:20px;font-size:15px}
 .links a{font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;padding:6px 14px;color:var(--ink);background:var(--sea-soft);transition:transform .15s}
 .links a:hover{transform:scale(1.06)}
 .links a.photo{background:var(--sea);color:#fff}
+.gmap{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;text-decoration:none;color:var(--pink);background:var(--pink-soft);border-radius:999px;padding:3px 11px 3px 8px;margin:4px 6px 0 0;white-space:nowrap;transition:transform .15s}
+.gmap:hover{transform:scale(1.05)}
+.gmap svg{width:13px;height:16px;flex:none}
+.links a.gmap{font-size:14px;padding:6px 14px 6px 10px;margin:0;color:var(--pink);background:var(--pink-soft)}
 /* 小吃 */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:inherit;font-size:14px;font-weight:700;border:0;background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer;min-height:40px;box-shadow:0 3px 0 var(--shadow);transition:transform .15s}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
 .food{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0;padding:0;list-style:none}
 .food li{background:var(--surface);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:40px 1fr;gap:4px 12px;box-shadow:0 4px 0 var(--shadow);animation:pop .35s ease both}
-.food .ico{grid-row:span 3}
-.food .nm{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.food .nm a{font-size:13px;white-space:nowrap}
+.food .ico{grid-row:span 4}
+.food .nm{font-weight:700}
+.food .gmap{justify-self:start}
 .food .dish{font-size:14px}
 .food .hr{font-size:13px;color:var(--muted)}
 .bib{font-size:11px;font-weight:700;color:var(--pink);border:1.5px solid var(--pink);border-radius:6px;padding:0 4px;margin-left:4px;white-space:nowrap}
@@ -308,10 +312,10 @@ html.js .rv:not(.in){opacity:0;transform:translateY(26px)}
     <article class="day rv" style="--c:var(--r)">
       <div class="dayhead"><span class="daynum">上午</span><h3>落地・進市區・寄行李</h3></div>
       <ol class="tl">
-        <li><time>10:00</time><div><b>抵達高雄國際機場</b><span class="tip">國際線出關、領行李約 40–60 分鐘；國內線約 15 分鐘。出口跟著「捷運」指標走，車站就在航廈旁。</span></div></li>
-        <li><time>10:50</time><div><b>捷運紅線 高雄國際機場 → 美麗島</b><span class="move">紅線往岡山方向，6 站約 16 分鐘</span><button class="golink" data-leg="1">看路線</button></div></li>
-        <li><time>11:10</time><div><b>美麗島站：寄行李＋光之穹頂</b><span class="tip">轉橘線的月台層（B2）有電子置物櫃，在閘門內，轉車時順手放；大型 50 元、小型 30 元，每 4 小時計一次。抬頭就是光之穹頂，拍完再轉車。</span></div></li>
-        <li><time>11:30</time><div><b>捷運橘線 美麗島 → 鹽埕埔</b><span class="move">往西子灣方向，2 站約 5 分鐘</span><button class="golink" data-leg="2">看路線</button></div></li>
+        <li><time>10:00</time><div><b>抵達高雄國際機場</b><span class="tip">國際線出關、領行李約 40–60 分鐘；國內線約 15 分鐘。出口跟著「捷運」指標走，車站就在航廈旁。</span><a class="gmap" data-q="高雄國際機場">Google 地圖</a></div></li>
+        <li><time>10:50</time><div><b>捷運紅線 高雄國際機場 → 美麗島</b><span class="move">紅線往岡山方向，6 站約 16 分鐘</span><button class="golink" data-leg="1">看路線</button><a class="gmap" data-q="高雄捷運 高雄國際機場站">Google 地圖</a></div></li>
+        <li><time>11:10</time><div><b>美麗島站：寄行李＋光之穹頂</b><span class="tip">轉橘線的月台層（B2）有電子置物櫃，在閘門內，轉車時順手放；大型 50 元、小型 30 元，每 4 小時計一次。抬頭就是光之穹頂，拍完再轉車。</span><a class="gmap" data-q="高雄捷運 美麗島站">Google 地圖</a></div></li>
+        <li><time>11:30</time><div><b>捷運橘線 美麗島 → 鹽埕埔</b><span class="move">往西子灣方向，2 站約 5 分鐘</span><button class="golink" data-leg="2">看路線</button><a class="gmap" data-q="高雄捷運 鹽埕埔站">Google 地圖</a></div></li>
       </ol>
       <details class="alt"><summary>行李很少的話</summary><ul><li>只有背包可以不寄，直接坐到鹽埕埔。晚上一樣從鹽埕埔搭橘線轉紅線到左營。</li></ul></details>
     </article>
@@ -319,38 +323,38 @@ html.js .rv:not(.in){opacity:0;transform:translateY(26px)}
     <article class="day rv" style="--c:var(--o)">
       <div class="dayhead"><span class="daynum">中午</span><h3>鹽埕老街區吃午餐</h3></div>
       <ol class="tl">
-        <li><time>11:40</time><div><b>鹽埕午餐</b><span class="tip">走路範圍內的老字號：鴨肉珍鴨肉飯、港園牛肉麵、北港蔡三代筒仔米糕（12:00 開）。清單在下方「小吃」。</span></div></li>
-        <li><time>12:40</time><div><b>飯後一杯奶茶或一碗冰</b><span class="tip">樺達奶茶總店（新樂街）、高雄婆婆冰（七賢三路），都在鹽埕。</span></div></li>
-        <li><time>13:00</time><div><b>高雄漫畫圖書館（順路可選）</b><span class="tip">11/12 剛開幕，舊高雄國際會議中心改建，3.2 萬冊漫畫，免費參觀。</span></div></li>
+        <li><time>11:40</time><div><b>鹽埕午餐</b><span class="tip">走路範圍內的老字號：鴨肉珍鴨肉飯、港園牛肉麵、北港蔡三代筒仔米糕（12:00 開）。清單在下方「小吃」。</span><a class="gmap" data-q="高雄捷運 鹽埕埔站">Google 地圖</a></div></li>
+        <li><time>12:40</time><div><b>飯後一杯奶茶或一碗冰</b><span class="tip">樺達奶茶總店（新樂街）、高雄婆婆冰（七賢三路），都在鹽埕。</span><a class="gmap" data-q="樺達奶茶 高雄市鹽埕區新樂街101號">Google 地圖</a></div></li>
+        <li><time>13:00</time><div><b>高雄漫畫圖書館（順路可選）</b><span class="tip">11/12 剛開幕，舊高雄國際會議中心改建，3.2 萬冊漫畫，免費參觀。</span><a class="gmap" data-q="高雄漫畫圖書館 高雄市鹽埕區中正四路274號">Google 地圖</a></div></li>
       </ol>
     </article>
 
     <article class="day rv" style="--c:var(--sea)">
       <div class="dayhead"><span class="daynum">下午</span><h3>駁二・大港橋・棧貳庫</h3></div>
       <ol class="tl">
-        <li><time>13:20</time><div><b>駁二藝術特區</b><span class="move">鹽埕埔站走路約 5 分鐘</span><span class="tip">大勇區倉庫群、裝置藝術、文創小店；12 月週末 14:00–20:00 有市集。</span><button class="golink" data-leg="3">看路線</button></div></li>
-        <li><time>14:45</time><div><b>大港橋等開合</b> <span class="pill">15:00</span><span class="tip">提早 15 分鐘到橋邊卡位。旋轉時橋上會淨空，從棧貳庫前的岸邊拍最完整。</span></div></li>
-        <li><time>15:15</time><div><b>棧貳庫 KW2 ＋ 港邊散步</b><span class="tip">港口倉庫改建的商場，有伴手禮、咖啡和港景座位；旁邊是哈瑪星鐵道文化園區的大草地。</span></div></li>
-        <li><time>16:15</time><div><b>前往高雄流行音樂中心</b><span class="move">輕軌 駁二大義 → 真愛碼頭 1 站（要用一卡通／悠遊卡，信用卡不能刷），或沿港邊走約 10 分鐘</span><button class="golink" data-leg="4">看路線</button></div></li>
+        <li><time>13:20</time><div><b>駁二藝術特區</b><span class="move">鹽埕埔站走路約 5 分鐘</span><span class="tip">大勇區倉庫群、裝置藝術、文創小店；12 月週末 14:00–20:00 有市集。</span><button class="golink" data-leg="3">看路線</button><a class="gmap" data-q="駁二藝術特區">Google 地圖</a></div></li>
+        <li><time>14:45</time><div><b>大港橋等開合</b> <span class="pill">15:00</span><span class="tip">提早 15 分鐘到橋邊卡位。旋轉時橋上會淨空，從棧貳庫前的岸邊拍最完整。</span><a class="gmap" data-q="大港橋 高雄市鹽埕區">Google 地圖</a></div></li>
+        <li><time>15:15</time><div><b>棧貳庫 KW2 ＋ 港邊散步</b><span class="tip">港口倉庫改建的商場，有伴手禮、咖啡和港景座位；旁邊是哈瑪星鐵道文化園區的大草地。</span><a class="gmap" data-q="棧貳庫 KW2 高雄市鼓山區蓬萊路17號">Google 地圖</a></div></li>
+        <li><time>16:15</time><div><b>前往高雄流行音樂中心</b><span class="move">輕軌 駁二大義 → 真愛碼頭 1 站（要用一卡通／悠遊卡，信用卡不能刷），或沿港邊走約 10 分鐘</span><button class="golink" data-leg="4">看路線</button><a class="gmap" data-q="高雄流行音樂中心 高雄市鹽埕區真愛路1號">Google 地圖</a></div></li>
       </ol>
     </article>
 
     <article class="day rv" style="--c:var(--pink)">
       <div class="dayhead"><span class="daynum">傍晚</span><h3>高流・下酒祭・粉紅聖誕樹</h3></div>
       <ol class="tl">
-        <li><time>16:30</time><div><b>下酒祭＋金光糖果市</b><span class="tip">下酒祭在海風廣場（15:00–22:00）；珊瑚礁群那邊是高流聖誕趴「金光糖果市」（週六日 15:00–21:00）。</span></div></li>
-        <li><time>17:10</time><div><b>港邊看夕陽</b><span class="tip">12 月初日落約 17:10，鯨魚堤岸一帶面向港口，夕陽後高流的建築會亮燈。</span></div></li>
+        <li><time>16:30</time><div><b>下酒祭＋金光糖果市</b><span class="tip">下酒祭在海風廣場（15:00–22:00）；珊瑚礁群那邊是高流聖誕趴「金光糖果市」（週六日 15:00–21:00）。</span><a class="gmap" data-q="高雄流行音樂中心 海風廣場">Google 地圖</a></div></li>
+        <li><time>17:10</time><div><b>港邊看夕陽</b><span class="tip">12 月初日落約 17:10，鯨魚堤岸一帶面向港口，夕陽後高流的建築會亮燈。</span><a class="gmap" data-q="高雄流行音樂中心 鯨魚堤岸">Google 地圖</a></div></li>
         <li><time>17:30</time><div><b>聖誕樹點燈・晚餐</b><span class="tip">晚餐在下酒祭攤位吃，台式下酒菜、日本各地小吃都有。</span></div></li>
-        <li><time>18:00</time><div><b>粉紅聖誕樹燈光秀</b><span class="tip">18:00、18:30、19:00 都有，每場約 3 分鐘，看一場就好。</span></div></li>
+        <li><time>18:00</time><div><b>粉紅聖誕樹燈光秀</b><span class="tip">18:00、18:30、19:00 都有，每場約 3 分鐘，看一場就好。</span><a class="gmap" data-q="高雄流行音樂中心 珊瑚礁群">Google 地圖</a></div></li>
       </ol>
     </article>
 
     <article class="day rv" style="--c:var(--muted)">
       <div class="dayhead"><span class="daynum">晚上</span><h3>回程搭高鐵</h3></div>
       <ol class="tl">
-        <li><time>19:20</time><div><b>走回鹽埕埔站</b><span class="move">約 15 分鐘；累了可以叫計程車直接到美麗島站</span><button class="golink" data-leg="5">看路線</button></div></li>
+        <li><time>19:20</time><div><b>走回鹽埕埔站</b><span class="move">約 15 分鐘；累了可以叫計程車直接到美麗島站</span><button class="golink" data-leg="5">看路線</button><a class="gmap" data-q="高雄捷運 鹽埕埔站">Google 地圖</a></div></li>
         <li><time>19:40</time><div><b>橘線到美麗島，取行李，轉紅線往岡山</b><span class="move">美麗島 → 左營 6 站約 15 分鐘</span></div></li>
-        <li><time>20:15</time><div><b>抵達左營站</b><span class="tip">捷運左營站和高鐵左營站在同一棟，跟著指標走。站內有便利商店和伴手禮店，可以買車上吃的。</span></div></li>
+        <li><time>20:15</time><div><b>抵達左營站</b><span class="tip">捷運左營站和高鐵左營站在同一棟，跟著指標走。站內有便利商店和伴手禮店，可以買車上吃的。</span><a class="gmap" data-q="高鐵左營站">Google 地圖</a></div></li>
         <li><time>21:00</time><div><b>高鐵北上回台北</b><span class="tip">一路順風，下次再來玩！</span></div></li>
       </ol>
       <details class="alt"><summary>時間抓不準時</summary><ul><li>19:30 前一定要從高流出發。AAA 散場人潮會在比較晚的時間，但紅線往左營方向還是可能比平常擠。</li><li>來不及走路就叫計程車到美麗島站，約 10 分鐘。</li></ul></details>
@@ -445,8 +449,11 @@ html.js .rv:not(.in){opacity:0;transform:translateY(26px)}
 {
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gm=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+const PIN=`<svg viewBox="0 0 13 16" aria-hidden="true"><path d="M6.5,0 C2.9,0 0,2.8 0,6.3 C0,11 6.5,16 6.5,16 S13,11 13,6.3 C13,2.8 10.1,0 6.5,0z" fill="currentColor"/><circle cx="6.5" cy="6.2" r="2.4" fill="#fff"/></svg>`;
 const gi=q=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+document.querySelectorAll("a.gmap[data-q]").forEach(a=>{a.href=gm(a.dataset.q);a.target="_blank";a.rel="noopener";a.insertAdjacentHTML("afterbegin",PIN)});
 
 /* ── 倒數 ── */
 const countEl=document.getElementById("count");
@@ -562,17 +569,17 @@ const ICON={
  tree:`<path d="M24,4 l11,14 h-6 l9,12 h-7 l8,10 H9 l8,-10 h-7 l9,-12 h-6z" fill="#fff"/><circle cx="21" cy="22" r="2.2" style="fill:var(--sun)"/><circle cx="28" cy="30" r="2.2" style="fill:var(--sun)"/><circle cx="19" cy="36" r="2.2" style="fill:var(--sun)"/>`
 };
 const SPOTS=[
- {n:"美麗島站・光之穹頂",ic:"dome",c:"--r",when:"上午・轉車時",q:"美麗島站",img:"美麗島站 光之穹頂",about:"義大利藝術家水仙大師用彩色玻璃拼成的大型穹頂，直徑約 30 公尺，常被選為世界最美地鐵站之一。主題是人的一生：水、土、光、火。",todo:["站在穹頂正中央往上拍","用廣角從手扶梯旁拍整片穹頂","四根大柱子也是彩繪玻璃"]},
- {n:"鹽埕老街區",ic:"bowl",c:"--o",when:"中午",q:"鹽埕埔站",img:"高雄 鹽埕 老街",about:"日治時期填海造陸的鹽田區，戰後是高雄最熱鬧的商業區，舶來品、委託行、老餐館都集中在這裡。現在是老字號小吃和新潮小店混在一起。",todo:["吃鴨肉飯、筒仔米糕等老店","逛新樂街、大溝頂一帶的老商場","拍老街屋和懷舊招牌"]},
+ {n:"美麗島站・光之穹頂",ic:"dome",c:"--r",when:"上午・轉車時",q:"高雄捷運 美麗島站",img:"美麗島站 光之穹頂",about:"義大利藝術家水仙大師用彩色玻璃拼成的大型穹頂，直徑約 30 公尺，常被選為世界最美地鐵站之一。主題是人的一生：水、土、光、火。",todo:["站在穹頂正中央往上拍","用廣角從手扶梯旁拍整片穹頂","四根大柱子也是彩繪玻璃"]},
+ {n:"鹽埕老街區",ic:"bowl",c:"--o",when:"中午",q:"高雄捷運 鹽埕埔站",img:"高雄 鹽埕 老街",about:"日治時期填海造陸的鹽田區，戰後是高雄最熱鬧的商業區，舶來品、委託行、老餐館都集中在這裡。現在是老字號小吃和新潮小店混在一起。",todo:["吃鴨肉飯、筒仔米糕等老店","逛新樂街、大溝頂一帶的老商場","拍老街屋和懷舊招牌"]},
  {n:"高雄漫畫圖書館",ic:"book",c:"--o",when:"中午・可選",q:"高雄漫畫圖書館 中正四路274號",img:"高雄漫畫圖書館",about:"2026 年 11 月 12 日開幕，由舊高雄國際會議中心改建、市圖鹽埕分館遷入，漫畫約 3.2 萬冊、占館藏一半，館內也有餐飲，免費參觀。",todo:["拍挑高的漫畫書牆","找一本台灣原創漫畫坐下來翻","下雨天的室內備案"]},
  {n:"駁二藝術特區",ic:"shed",c:"--sea",when:"下午",q:"駁二藝術特區",img:"駁二藝術特區 大勇區",about:"原本是高雄港第二號接駁碼頭的倉庫群，2000 年代轉型為藝術特區，分成大勇、大義、蓬萊三區，倉庫裡有展覽、文創店，戶外有大型裝置藝術，免費入園。",todo:["大勇區倉庫牆面與巨型公仔","12 月週末 14:00–20:00 的市集","鐵道旁的草地和舊鐵軌"]},
- {n:"大港橋",ic:"bridge",c:"--sea",when:"15:00 開合",q:"大港橋 高雄",img:"大港橋 旋轉",about:"2020 年啟用，長約 110 公尺，是亞洲最長的跨港旋轉橋。白色橋塔像揚起的船帆，每天 15:00 會水平旋轉開合給船通過，晚上打燈。",todo:["15:00 看整座橋轉開","站上橋中間拍港口兩側","晚上回頭看白色橋塔亮燈"]},
- {n:"棧貳庫 KW2",ic:"brick",c:"--sea",when:"下午",q:"棧貳庫 KW2",img:"棧貳庫 KW2",about:"日治時期的港口倉庫改建而成的商場，紅磚倉庫裡有伴手禮、選物店和餐廳，靠水那側是看港口、看大港橋的好位置。",todo:["從岸邊拍大港橋全景","挑台灣在地伴手禮","坐在港邊喝咖啡"]},
- {n:"高雄流行音樂中心",ic:"whale",c:"--pink",when:"傍晚",q:"高雄流行音樂中心",img:"高雄流行音樂中心 鯨魚堤岸",about:"沿著港邊的一整片音樂園區，白色六角形的「珊瑚礁群」、像鯨魚的「鯨魚堤岸」和大型表演廳「海音館」都很上鏡，每年 3 月的大港開唱就在這裡。",todo:["鯨魚堤岸、珊瑚礁群建築","港邊看夕陽","入夜後建築亮燈"]},
- {n:"粉紅聖誕樹・下酒祭",ic:"tree",c:"--pink",when:"17:30 後",q:"高雄流行音樂中心 海風廣場",img:"高流 粉紅聖誕樹",about:"高流 2026 聖誕趴的 17 公尺粉紅聖誕樹，超過 6 萬顆燈泡，旁邊還有旋轉木馬和金色雪橇裝置。12/5–12/6 海風廣場同時有下酒祭，50 多攤台日美食加現場演出。",todo:["18:00 起每 30 分鐘的燈光音樂秀","金色雪橇、旋轉木馬拍照","在下酒祭吃晚餐、聽現場演出"]}
+ {n:"大港橋",ic:"bridge",c:"--sea",when:"15:00 開合",q:"大港橋 高雄市鹽埕區",img:"大港橋 旋轉",about:"2020 年啟用，長約 110 公尺，是亞洲最長的跨港旋轉橋。白色橋塔像揚起的船帆，每天 15:00 會水平旋轉開合給船通過，晚上打燈。",todo:["15:00 看整座橋轉開","站上橋中間拍港口兩側","晚上回頭看白色橋塔亮燈"]},
+ {n:"棧貳庫 KW2",ic:"brick",c:"--sea",when:"下午",q:"棧貳庫 KW2 高雄市鼓山區蓬萊路17號",img:"棧貳庫 KW2",about:"日治時期的港口倉庫改建而成的商場，紅磚倉庫裡有伴手禮、選物店和餐廳，靠水那側是看港口、看大港橋的好位置。",todo:["從岸邊拍大港橋全景","挑台灣在地伴手禮","坐在港邊喝咖啡"]},
+ {n:"高雄流行音樂中心",ic:"whale",c:"--pink",when:"傍晚",q:"高雄流行音樂中心 高雄市鹽埕區真愛路1號",img:"高雄流行音樂中心 鯨魚堤岸",about:"沿著港邊的一整片音樂園區，白色六角形的「珊瑚礁群」、像鯨魚的「鯨魚堤岸」和大型表演廳「海音館」都很上鏡，每年 3 月的大港開唱就在這裡。",todo:["鯨魚堤岸、珊瑚礁群建築","港邊看夕陽","入夜後建築亮燈"]},
+ {n:"粉紅聖誕樹・下酒祭",ic:"tree",c:"--pink",when:"17:30 後",q:"高雄流行音樂中心 珊瑚礁群",img:"高流 粉紅聖誕樹",about:"高流 2026 聖誕趴的 17 公尺粉紅聖誕樹，超過 6 萬顆燈泡，旁邊還有旋轉木馬和金色雪橇裝置。12/5–12/6 海風廣場同時有下酒祭，50 多攤台日美食加現場演出。",todo:["18:00 起每 30 分鐘的燈光音樂秀","金色雪橇、旋轉木馬拍照","在下酒祭吃晚餐、聽現場演出"]}
 ];
 const spotEl=document.getElementById("spotCards");
-spotEl.innerHTML=SPOTS.map((s,i)=>`<article class="spot rv" style="transition-delay:${(i%2)*80}ms"><div class="top"><span class="pic" style="background:var(${s.c})"><svg viewBox="0 0 48 48">${ICON[s.ic]}</svg></span><div><span class="when">${s.when}</span><h3>${s.n}</h3></div></div><p>${s.about}</p><ul>${s.todo.map(t=>`<li>${t}</li>`).join("")}</ul><div class="links"><a class="photo" href="${gi(s.img)}" target="_blank" rel="noopener">看照片 ↗</a><a href="${gm(s.q)}" target="_blank" rel="noopener">導航 ↗</a></div></article>`).join("");
+spotEl.innerHTML=SPOTS.map((s,i)=>`<article class="spot rv" style="transition-delay:${(i%2)*80}ms"><div class="top"><span class="pic" style="background:var(${s.c})"><svg viewBox="0 0 48 48">${ICON[s.ic]}</svg></span><div><span class="when">${s.when}</span><h3>${s.n}</h3></div></div><p>${s.about}</p><ul>${s.todo.map(t=>`<li>${t}</li>`).join("")}</ul><div class="links"><a class="photo" href="${gi(s.img)}" target="_blank" rel="noopener">看照片 ↗</a><a class="gmap" href="${gm(s.q)}" target="_blank" rel="noopener">${PIN}Google 地圖</a></div></article>`).join("");
 watch(spotEl);
 
 /* ── 小吃 ── */
@@ -586,14 +593,14 @@ const FOOD=[
  {k:"午餐",n:"北港蔡三代筒仔米糕",bib:1,dish:"筒仔米糕 50 元＋蒸蛋湯 50 元",hr:"12:00–20:00，週三休",addr:"河西路167號"},
  {k:"午餐",n:"港園牛肉麵",dish:"牛肉拌麵、豬腳拌麵（140 元）",hr:"10:30–20:00，每天",addr:"大成街55號"},
  {k:"午餐",n:"鄭家切仔麵",dish:"乾麵 65 元＋黑白切",hr:"08:00–15:00，每天",addr:"新樂街201巷5號"},
- {k:"午餐",n:"肉粽泰 Tai",dish:"肉粽 55 元、四神湯 30 元",hr:"約 09:00–21:00，每天",addr:"新興街289號"},
+ {k:"午餐",q:"肉粽泰 高雄市鹽埕區新興街289號",n:"肉粽泰 Tai",dish:"肉粽 55 元、四神湯 30 元",hr:"約 09:00–21:00，每天",addr:"新興街289號"},
  {k:"午餐",n:"阿英排骨飯",dish:"排骨飯 100 元、雞腿飯 125 元",hr:"10:30–20:45，週二三休",addr:"富野路79-2號"},
- {k:"點心飲料",n:"樺達奶茶 總店",dish:"招牌奶茶 60 元，加珍珠 +5",hr:"09:00–22:00，每天",addr:"新樂街101號"},
+ {k:"點心飲料",q:"樺達奶茶 高雄市鹽埕區新樂街101號",n:"樺達奶茶 總店",dish:"招牌奶茶 60 元，加珍珠 +5",hr:"09:00–22:00，每天",addr:"新樂街101號"},
  {k:"點心飲料",n:"鹽埕小熊",dish:"小熊奶茶、紅絲絨奶茶 80 元",hr:"10:00–21:00，週二休",addr:"鹽埕街19號"},
- {k:"點心飲料",n:"高雄婆婆冰 創始店",dish:"綜合冰 80 元，冰品 55–100 元",hr:"10:00–23:30，週二休",addr:"七賢三路135號"},
+ {k:"點心飲料",q:"高雄婆婆冰 高雄市鹽埕區七賢三路135號",n:"高雄婆婆冰 創始店",dish:"綜合冰 80 元，冰品 55–100 元",hr:"10:00–23:30，週二休",addr:"七賢三路135號"},
  {k:"點心飲料",n:"九記鹽埕食糖水",dish:"港式糖水、芝麻核桃糊 120 元",hr:"14:00–22:00，每天",addr:"鹽埕街36巷23號"},
  {k:"點心飲料",n:"樹・sugoeat 泡芙",dish:"脆皮泡芙 40–50 元，口味每週換",hr:"14:30–19:00，每天",addr:"鹽埕街47-2號"},
- {k:"點心飲料",n:"微熱山丘 駁二門市",dish:"入座送鳳梨酥＋茶，可買伴手禮",hr:"10:00–18:00，每天",addr:"大義街2-6號"},
+ {k:"點心飲料",q:"微熱山丘 駁二 高雄市鹽埕區大義街2-6號",n:"微熱山丘 駁二門市",dish:"入座送鳳梨酥＋茶，可買伴手禮",hr:"10:00–18:00，每天",addr:"大義街2-6號"},
  {k:"晚餐",n:"2026 下酒祭 FEAT. 日本",dish:"50 多攤台日美食、8 組演出，免費入場",hr:"12/5–12/6 15:00–22:00",addr:"高流 海風廣場",q:"高雄流行音樂中心 海風廣場"},
  {k:"晚餐",n:"高流 金光糖果市",dish:"聖誕市集，在粉紅聖誕樹旁",hr:"週六日 15:00–21:00（至 12/27）",addr:"高流 珊瑚礁群",q:"高雄流行音樂中心 珊瑚礁群"}
 ];
@@ -601,7 +608,7 @@ const KINDS=["全部","午餐","點心飲料","晚餐"];let fk="全部";
 const fc=document.getElementById("foodChips"),fl=document.getElementById("foodList");
 function drawFood(){
  fc.innerHTML=KINDS.map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===fk}">${k}</button>`).join("");
- fl.innerHTML=FOOD.filter(f=>fk==="全部"||f.k===fk).map((f,i)=>`<li style="animation-delay:${i*40}ms"><span class="ico" style="background:${FI[f.k][0]}"><svg viewBox="0 0 26 26">${FI[f.k][1]}</svg></span><span class="nm"><span>${esc(f.n)}${f.bib?'<span class="bib">必比登</span>':""}</span><a href="${gm(f.q||("高雄 鹽埕 "+f.n))}" target="_blank" rel="noopener">導航 ↗</a></span><span class="dish">${esc(f.dish)}</span><span class="hr">${esc(f.hr)} ・ ${esc(f.addr)}</span></li>`).join("");
+ fl.innerHTML=FOOD.filter(f=>fk==="全部"||f.k===fk).map((f,i)=>`<li style="animation-delay:${i*40}ms"><span class="ico" style="background:${FI[f.k][0]}"><svg viewBox="0 0 26 26">${FI[f.k][1]}</svg></span><span class="nm">${esc(f.n)}${f.bib?'<span class="bib">必比登</span>':""}</span><span class="dish">${esc(f.dish)}</span><span class="hr">${esc(f.hr)} ・ ${esc(f.addr)}</span><a class="gmap" href="${gm(f.q||(f.n+" 高雄市鹽埕區"+f.addr))}" target="_blank" rel="noopener">${PIN}Google 地圖</a></li>`).join("");
 }
 fc.addEventListener("click",e=>{const b=e.target.closest("button");if(b){fk=b.dataset.k;drawFood()}});
 drawFood();
