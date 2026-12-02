@@ -331,7 +331,7 @@ html.js .rv:not(.in){opacity:0;transform:translateY(26px)}
         <li><time>13:20</time><div><b>駁二藝術特區</b><span class="move">鹽埕埔站走路約 5 分鐘</span><span class="tip">大勇區倉庫群、裝置藝術、文創小店；12 月週末 14:00–20:00 有市集。</span><button class="golink" data-leg="3">看路線</button></div></li>
         <li><time>14:45</time><div><b>大港橋等開合</b> <span class="pill">15:00</span><span class="tip">提早 15 分鐘到橋邊卡位。旋轉時橋上會淨空，從棧貳庫前的岸邊拍最完整。</span></div></li>
         <li><time>15:15</time><div><b>棧貳庫 KW2 ＋ 港邊散步</b><span class="tip">港口倉庫改建的商場，有伴手禮、咖啡和港景座位；旁邊是哈瑪星鐵道文化園區的大草地。</span></div></li>
-        <li><time>16:15</time><div><b>前往高雄流行音樂中心</b><span class="move">輕軌 駁二大義 → 真愛碼頭 1 站，或沿港邊走約 10 分鐘</span><button class="golink" data-leg="4">看路線</button></div></li>
+        <li><time>16:15</time><div><b>前往高雄流行音樂中心</b><span class="move">輕軌 駁二大義 → 真愛碼頭 1 站（要用一卡通／悠遊卡，信用卡不能刷），或沿港邊走約 10 分鐘</span><button class="golink" data-leg="4">看路線</button></div></li>
       </ol>
     </article>
 
@@ -375,13 +375,13 @@ html.js .rv:not(.in){opacity:0;transform:translateY(26px)}
   <h2 class="rv"><span class="badge" style="background:var(--g)"><svg viewBox="0 0 28 28"><rect x="6" y="4" width="16" height="20" rx="3" fill="#fff"/><path d="M10,10 h8 M10,14 h8 M10,18 h5" stroke-width="2" stroke-linecap="round" style="stroke:var(--g)"/></svg></span>注意事項</h2>
   <div class="grid">
     <div class="card rv">
-      <span class="k">捷運怎麼搭</span>
+      <span class="k">車錢怎麼付</span>
       <ul>
-        <li>一卡通、悠遊卡、iPass 都能刷，最方便。</li>
-        <li>單程票是 QR Code 票，車站售票機或服務台買；機場到美麗島約 30 元。</li>
-        <li>也可以用 TWQR 乘車碼，部分 Mastercard 信用卡和手機支付可直接感應。</li>
+        <li><b>捷運：</b>可直接用感應式信用卡（Visa、Mastercard、JCB、美國運通、銀聯）或 Apple Pay、Google Pay、Samsung Pay 進出站，依單程票價計費。一卡通、悠遊卡、icash 也都能刷。</li>
+        <li><b>輕軌：</b>官方只列一卡通、悠遊卡、icash 和乘車碼（一卡通 Money、TWQR），<b>沒有列信用卡和 Apple Pay</b>。</li>
+        <li>輕軌<b>上車前、下車後都要在月台的感應機刷一次</b>，沒刷被查到要補票並付 50 倍違約金。上下車自己按車門上的按鈕開門，車上不能吃東西。</li>
+        <li>輕軌單程票販賣機只收硬幣。沒帶票卡的話，駁二到高流直接沿港邊走 10 分鐘也很近。</li>
         <li>美麗島站是紅橘線轉乘站，不用出站。</li>
-        <li>輕軌在月台的感應機刷卡就能上車，班距約 10 分鐘。</li>
       </ul>
     </div>
     <div class="card rv">
@@ -478,7 +478,7 @@ const LEGS=[
  {t:"機場 → 美麗島",line:["lr","紅線"],d:"往岡山方向，約 16 分鐘。美麗島站寄行李。",segs:[["r",P("R4","R6","R8","R9","R10")]],st:["R4","R10"]},
  {t:"美麗島 → 鹽埕埔",line:["lo","橘線"],d:"往西子灣方向 2 站，約 5 分鐘。出站就是鹽埕老街區。",segs:[["o",P("R10","O4","O2")]],st:["R10","O2"]},
  {t:"鹽埕 → 駁二 → 大港橋",line:["lw","步行"],d:"鹽埕埔站走到駁二約 5 分鐘，再沿港邊走到大港橋、棧貳庫。",segs:[["w","160,240 150,285 112,330 95,345"]],st:["O2"]},
- {t:"駁二大義 → 真愛碼頭",line:["lg","輕軌"],d:"1 站約 3 分鐘；也可沿港邊步道走約 10 分鐘到高流。",segs:[["w","95,345 135,334 158,318"],["g",P("C12","C11")]],st:["C12","C11"]},
+ {t:"駁二大義 → 真愛碼頭",line:["lg","輕軌"],d:"1 站約 3 分鐘，月台上下車都要刷一卡通／悠遊卡（不收信用卡）；也可沿港邊走約 10 分鐘。",segs:[["w","95,345 135,334 158,318"],["g",P("C12","C11")]],st:["C12","C11"]},
  {t:"高流 → 鹽埕埔 → 美麗島 → 左營",line:["lw","步行"],extra:[["lo","橘線"],["lr","紅線"]],d:"走回鹽埕埔約 15 分鐘，橘線到美麗島取行李，轉紅線往岡山到左營，合計約 40 分鐘。",segs:[["w","216,340 196,290 166,246"],["o",P("O2","O4","R10")],["r",P("R10","R11","R14","R16")]],st:["O2","R10","R16"]}
 ];
 const svg=document.getElementById("svg"),legsEl=document.getElementById("legs"),playBtn=document.getElementById("play");
@@ -607,7 +607,7 @@ fc.addEventListener("click",e=>{const b=e.target.closest("button");if(b){fk=b.da
 drawFood();
 
 /* ── 清單 ── */
-const ITEMS=["回程高鐵票（21:00 左營 → 台北）","一卡通或悠遊卡（先儲值）","手機充飽＋行動電源","好走的鞋","薄外套（港邊晚上風大）","帽子、墨鏡、防曬乳","現金零錢（老店多只收現金）","環保袋（裝市集戰利品）","面紙、濕紙巾","寄物櫃號碼拍照存起來"];
+const ITEMS=["回程高鐵票（21:00 左營 → 台北）","一卡通或悠遊卡（先儲值，搭輕軌要用）","手機充飽＋行動電源","好走的鞋","薄外套（港邊晚上風大）","帽子、墨鏡、防曬乳","現金零錢（老店多只收現金）","環保袋（裝市集戰利品）","面紙、濕紙巾","寄物櫃號碼拍照存起來"];
 const KEY="kaohsiung-check-v1";let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const ck=document.getElementById("check"),prog=document.getElementById("prog"),barfill=document.getElementById("barfill");
 ck.innerHTML=ITEMS.map((t,i)=>`<li><label><input type="checkbox" id="c${i}" ${saved[i]?"checked":""}><span>${t}</span></label></li>`).join("");
