@@ -4,214 +4,377 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>高雄一日遊攻略</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<script>document.documentElement.classList.add("js")</script>
 <style>
-/* VOICE: 給朋友的實用旅遊攻略，口吻親切、資訊精確（延續上次沖繩攻略的版型）
-   IDEA: 高鐵票根＋捷運路線圖，一天的路線像搭車一樣一段一段走
-   PICTURE: 示意捷運路線圖（紅線、橘線、環狀輕軌），點每一段路線會亮起
-   COLOUR and TYPE: 港口藍為底色，捷運紅／橘／輕軌綠當重點色；Noto Serif TC 標題＋Noto Sans TC 內文
-   LAYOUT: 單欄閱讀頁：票根 → 路線圖 → 時間軸 → 打卡景點 → 小吃 → 注意事項 → 清單 */
+/* VOICE: 給朋友的旅遊攻略，像一本可愛的港都繪本，親切又好讀
+   IDEA: 一張會動的高雄港插畫：海浪、輕軌、大港橋開合、會噴水的鯨魚、閃燈的粉紅聖誕樹
+   PICTURE: 頂部全寬港口插畫；路線圖自動播放每一段；時間軸上有小火車跟著捲動往下開
+   COLOUR and TYPE: 天空藍＋港口藍為主，陽光黃與聖誕粉紅點綴，捷運紅橘綠當路線色；粉圓體標題＋Noto Sans TC 內文
+   LAYOUT: 插畫 → 票根貼紙 → 路線圖 → 時間軸 → 景點 → 小吃 → 注意事項 → 清單，單欄、手機優先 */
 :root{color-scheme:light dark;
-  --bg:light-dark(#F2F6F8,#0B171C);--surface:light-dark(#FFFFFF,#12242B);--ink:light-dark(#13232B,#E3EEF1);
-  --muted:light-dark(#5A6D75,#95AAB1);--line:light-dark(#D5E0E4,#26393F);
-  --sea:light-dark(#0B6E8A,#53C0DB);--sea-soft:light-dark(#DCEEF3,#14353E);--water:light-dark(#CFE5EE,#0E2A33);--land:light-dark(#EEF2EF,#18292D);
-  --coral:light-dark(#D9483D,#FF7A6E);--pink:light-dark(#D23F86,#FF7DB8);
-  --r:light-dark(#E2231A,#FF6A5E);--o:light-dark(#E98A00,#FFB23F);--g:light-dark(#6FA515,#A6DB4A);
-  --display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+ --bg:light-dark(#EEF7FB,#0B1626);--surface:light-dark(#FFFFFF,#13233A);--ink:light-dark(#1B2D3A,#E6F0F7);--muted:light-dark(#5B6F7F,#9DB2C4);
+ --line:light-dark(#D3E4EC,#24384F);--shadow:light-dark(#C6DCE8,#050D18);
+ --sea:light-dark(#1F7DB5,#5BB8EA);--sea-soft:light-dark(#DDF0F9,#15304A);--sun:light-dark(#FFC53D,#FFF0B8);
+ --pink:light-dark(#EC4E93,#FF77B4);--pink-soft:light-dark(#FFE3EF,#3A1F33);--yellow-soft:light-dark(#FFF3CF,#3A321A);
+ --r:light-dark(#E63B2E,#FF6A5E);--o:light-dark(#EE930F,#FFB23F);--g:light-dark(#66B027,#A6DB4A);
+ --sky1:light-dark(#97D3F0,#0E1D3D);--sky2:light-dark(#FFE6CC,#3A2C5E);--far:light-dark(#B9D7E6,#22355A);--near:light-dark(#8EB9D1,#2C4470);
+ --quay:light-dark(#F0E2CB,#2A3048);--water:light-dark(#4AA3D3,#123A5E);--wave:light-dark(#77BEE3,#1D4F79);--brick:light-dark(#D9795B,#8E4A3A);
+ --mustard:light-dark(#F2C45A,#806A2E);--teal:light-dark(#5BC0B4,#2A6E68);--win:light-dark(#E6F2F8,#FFD86B);--cloud:light-dark(#FFFFFF,#4A5A80);--star:light-dark(rgba(255,255,255,0),#FFFFFF);
+ --head:"Huninn","jf open 粉圓","Noto Sans TC",sans-serif;--body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body);overflow-x:clip;
-  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0) max(16px,env(safe-area-inset-left,0px))}
-.wrap{max-width:780px;margin:0 auto;padding-block:28px 64px;display:flex;flex-direction:column;gap:44px}
-h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.25}
-h1{font-size:clamp(32px,7vw,46px);font-weight:900}
-h2{font-size:25px;font-weight:900;display:flex;align-items:baseline;gap:10px}
-h2 small{font-family:var(--body);font-size:13px;color:var(--sea);font-weight:700}
-h3{font-size:18px;font-weight:600}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;text-wrap:balance;margin:0;line-height:1.2}
 p{margin:0}a{color:var(--sea)}
-section{display:flex;flex-direction:column;gap:16px}
-.lead{color:var(--muted)}
-.kicker{font-size:14px;font-weight:700;color:var(--sea)}
-.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
-.toc a{text-decoration:none;font-weight:500}
+/* 插畫首頁 */
+.hero{background:linear-gradient(var(--sky1),var(--sky2));position:relative;overflow:hidden;padding-top:max(28px,env(safe-area-inset-top,0px))}
+.hero-text{max-width:780px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:10px;position:relative;z-index:2}
+.kicker{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;font-size:14px;font-weight:700;background:var(--surface);border-radius:999px;padding:4px 14px;box-shadow:0 3px 0 var(--shadow)}
+.hero h1{font-size:clamp(40px,9vw,64px);color:var(--ink)}
+.count{font-family:var(--head);font-size:18px}
+.count b{display:inline-block;background:var(--pink);color:#fff;border-radius:10px;padding:0 10px;margin:0 3px;font-weight:400;font-variant-numeric:tabular-nums}
+.scene{display:block;width:100%;height:clamp(230px,46vw,420px);margin-top:-10px}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right,0px)) 72px max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:52px}
 /* 票根 */
-.ticket{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
-.leg{padding:14px 16px;display:flex;flex-direction:column;gap:2px}
-.leg+.leg{border-left:1.5px dashed var(--line)}
+.ticket{margin-top:-46px;position:relative;z-index:3;display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border-radius:20px;box-shadow:0 6px 0 var(--shadow);overflow:hidden}
+.leg{padding:16px 18px;display:flex;flex-direction:column;gap:2px}
+.leg+.leg{border-left:2px dashed var(--line)}
 .leg .tag{font-size:13px;color:var(--muted);font-weight:700}
-.leg .route{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
-.leg .route b{color:var(--coral)}
+.leg .route{font-family:var(--head);font-size:23px}
+.leg .route b{color:var(--pink);font-weight:400}
 .leg .meta{font-size:13px;color:var(--muted)}
-@media(max-width:480px){.ticket{grid-template-columns:1fr}.leg+.leg{border-left:0;border-top:1.5px dashed var(--line)}}
-.alerts{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
-.alerts li{padding:10px 14px;border-radius:10px;background:var(--sea-soft);font-size:15px}
-.alerts li b{color:var(--coral)}
+@media(max-width:480px){.ticket{grid-template-columns:1fr}.leg+.leg{border-left:0;border-top:2px dashed var(--line)}}
+.alerts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.alerts li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:12px 14px;border-radius:16px;background:var(--surface);box-shadow:0 3px 0 var(--shadow);font-size:15px}
+.alerts li b{color:var(--pink)}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+.ico svg{width:26px;height:26px}
+.toc{display:flex;flex-wrap:wrap;gap:8px}
+.toc a{text-decoration:none;font-weight:700;font-size:14px;color:var(--ink);background:var(--surface);border-radius:999px;padding:6px 14px;box-shadow:0 3px 0 var(--shadow);transition:transform .15s}
+.toc a:hover{transform:translateY(-2px)}
+/* 區塊標題 */
+section{display:flex;flex-direction:column;gap:16px}
+h2{font-size:30px;display:flex;align-items:center;gap:12px}
+h2 .badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 var(--shadow)}
+h2 .badge svg{width:28px;height:28px}
+h3{font-size:21px}
+.lead{color:var(--muted)}
+.line{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:6px;padding:0 7px;margin-right:4px;white-space:nowrap;vertical-align:1px}
+.lr{background:var(--r)}.lo{background:var(--o)}.lg{background:var(--g)}.lw{background:var(--muted)}
 /* 路線圖 */
 .mapbox{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:660px){.mapbox{grid-template-columns:1fr}}
-.map{background:var(--land);border-radius:14px;overflow:hidden;border:1.5px solid var(--line)}
+.map{background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--shadow)}
 .map svg{display:block;width:100%;height:auto}
-.legs{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
-.legs button{font:inherit;width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;
-  padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;min-height:44px}
-.legs button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 4px 0 0 var(--sea)}
-.legs button:focus-visible,.chip:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
-.legs .n{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;display:grid;place-items:center;margin-top:2px}
+.legs{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.legs button{font:inherit;width:100%;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:14px;border:2px solid transparent;background:var(--surface);color:var(--ink);cursor:pointer;min-height:44px;box-shadow:0 3px 0 var(--shadow);transition:transform .15s,border-color .15s}
+.legs button:hover{transform:translateX(3px)}
+.legs button[aria-pressed=true]{border-color:var(--sea);transform:translateX(6px)}
+.legs .n{width:26px;height:26px;border-radius:50%;background:var(--sea);color:#fff;font-family:var(--head);font-size:15px;display:grid;place-items:center;margin-top:1px}
 .legs b{display:block;font-size:15px}
-.legs span.d{display:block;font-size:13px;color:var(--muted);line-height:1.6}
-.line{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:4px;padding:0 6px;margin-right:4px;white-space:nowrap}
-.lr{background:var(--r)}.lo{background:var(--o)}.lg{background:var(--g)}.lw{background:var(--muted)}
-.mapnote{font-size:13px;color:var(--muted)}
+.legs .d{display:block;font-size:13px;color:var(--muted);line-height:1.6}
+.mapbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+.play{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:999px;padding:6px 14px;background:var(--sea-soft);color:var(--sea);cursor:pointer;min-height:36px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 /* 時間軸 */
-.day{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
-.dayhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
-.daynum{font-family:var(--display);font-weight:900;font-size:15px;color:#fff;padding:2px 10px;border-radius:6px}
+.track{position:relative;padding-left:46px;display:flex;flex-direction:column;gap:18px}
+.rail{position:absolute;left:15px;top:8px;bottom:8px;width:8px;border-radius:8px;background:repeating-linear-gradient(var(--line) 0 10px,transparent 10px 16px)}
+.rail i{position:absolute;left:0;top:0;width:100%;height:0;border-radius:8px;background:linear-gradient(var(--r),var(--o),var(--sea),var(--pink))}
+.tram{position:absolute;left:-12px;top:-6px;width:32px;height:38px;transform:translateY(0);filter:drop-shadow(0 2px 0 var(--shadow))}
+.day{background:var(--surface);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 5px 0 var(--shadow);position:relative}
+.day::before{content:"";position:absolute;left:-39px;top:22px;width:22px;height:22px;border-radius:50%;background:var(--surface);border:5px solid var(--c,var(--sea))}
+.dayhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.daynum{font-family:var(--head);font-size:16px;color:#fff;padding:2px 12px;border-radius:10px;background:var(--c)}
 .tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.tl li{display:grid;grid-template-columns:54px 1fr;gap:12px}
-.tl time{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;color:var(--muted)}
+.tl li{display:grid;grid-template-columns:56px 1fr;gap:12px;border-radius:12px;padding:4px 6px;margin:-4px -6px}
+.tl time{font-family:var(--head);font-size:17px;color:var(--muted);font-variant-numeric:tabular-nums}
 .tl .tip{display:block;font-size:14px;color:var(--muted)}
-.move{display:block;font-size:13px;color:var(--sea);font-weight:500}
-.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--pink);color:#fff;vertical-align:2px;white-space:nowrap}
-.golink{font:inherit;font-size:13px;font-weight:500;background:none;border:0;color:var(--sea);padding:0;cursor:pointer;text-decoration:underline}
-details.alt{border-top:1.5px dashed var(--line);padding-top:12px}
+.move{display:block;font-size:13px;color:var(--sea);font-weight:700}
+.tl li.now{background:var(--yellow-soft)}
+.tl li.now time::after{content:"現在";display:block;font-size:11px;font-family:var(--body);font-weight:700;color:var(--pink)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:999px;background:var(--pink);color:#fff;vertical-align:2px;white-space:nowrap}
+.golink{font:inherit;font-size:13px;font-weight:700;background:var(--sea-soft);border:0;border-radius:999px;color:var(--sea);padding:2px 10px;margin-top:4px;cursor:pointer}
+details.alt{border-top:2px dashed var(--line);padding-top:12px}
 details.alt summary{cursor:pointer;font-weight:700;font-size:15px}
 details.alt ul{margin:8px 0 0;padding-left:20px;font-size:15px}
 /* 卡片 */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
-.card,.spot{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.card,.spot{background:var(--surface);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 5px 0 var(--shadow)}
 .card ul,.spot ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:15px}
-.card .k{font-size:13px;font-weight:700;color:var(--sea)}
-.warn{border-color:var(--coral)}.warn .k{color:var(--coral)}
-.spot{scroll-margin-top:16px}
-.spot .tagline{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
-.spot .tagline i{width:10px;height:10px;border-radius:50%}
+.card .k{font-family:var(--head);font-size:19px;color:var(--sea)}
+.warn{background:var(--pink-soft)}.warn .k{color:var(--pink)}
+.spot{transition:transform .2s}
+.spot:hover{transform:translateY(-4px) rotate(-.4deg)}
+.spot .top{display:flex;gap:14px;align-items:center}
+.spot .pic{width:64px;height:64px;border-radius:18px;flex:none;display:grid;place-items:center}
+.spot .pic svg{width:48px;height:48px}
+.spot:hover .pic svg{animation:wiggle .6s ease}
+.spot .when{font-size:13px;font-weight:700;color:var(--muted)}
 .spot p{font-size:15px}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px}
-.links a{font-size:14px;font-weight:500;text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--ink)}
-.links a.photo{background:var(--sea);border-color:var(--sea);color:var(--bg)}
+.links a{font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;padding:6px 14px;color:var(--ink);background:var(--sea-soft);transition:transform .15s}
+.links a:hover{transform:scale(1.06)}
+.links a.photo{background:var(--sea);color:#fff}
 /* 小吃 */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;font-size:14px;font-weight:500;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.food{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:0;padding:0;list-style:none}
-.food li{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.chip{font:inherit;font-size:14px;font-weight:700;border:0;background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer;min-height:40px;box-shadow:0 3px 0 var(--shadow);transition:transform .15s}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.food{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0;padding:0;list-style:none}
+.food li{background:var(--surface);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:40px 1fr;gap:4px 12px;box-shadow:0 4px 0 var(--shadow);animation:pop .35s ease both}
+.food .ico{grid-row:span 3}
 .food .nm{font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.food .nm a{font-size:13px;font-weight:500;white-space:nowrap}
+.food .nm a{font-size:13px;white-space:nowrap}
 .food .dish{font-size:14px}
 .food .hr{font-size:13px;color:var(--muted)}
-.bib{font-size:11px;font-weight:700;color:var(--coral);border:1px solid var(--coral);border-radius:4px;padding:0 4px;margin-left:4px;white-space:nowrap}
+.bib{font-size:11px;font-weight:700;color:var(--pink);border:1.5px solid var(--pink);border-radius:6px;padding:0 4px;margin-left:4px;white-space:nowrap}
 /* 清單 */
+.bar{height:14px;border-radius:999px;background:var(--surface);box-shadow:inset 0 2px 0 var(--shadow);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--sun),var(--pink));transition:width .4s}
 .check{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 16px}
 .check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0}
-.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--sea);flex:none}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--pink);flex:none}
 .check input:checked+span{color:var(--muted);text-decoration:line-through}
 .progress{font-size:14px;color:var(--muted)}
-footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
-@media(prefers-reduced-motion:no-preference){.hl{transition:stroke-width .2s,opacity .2s}}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:50;animation:fall var(--t) linear forwards}
+footer{font-size:13px;color:var(--muted);border-top:2px dashed var(--line);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+/* 動畫 */
+html.js .rv:not(.in){opacity:0;transform:translateY(26px)}
+.rv{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.3,1.2)}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(1000px)}}
+@keyframes waves{from{transform:translateX(0)}to{transform:translateX(-200px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(5px) rotate(2deg)}}
+@keyframes tramgo{from{transform:translateX(-140px)}to{transform:translateX(860px)}}
+@keyframes bridge{0%,55%,100%{transform:scaleX(1)}68%,85%{transform:scaleX(.16)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spout{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:1}100%{transform:translateY(-34px) scale(1.1);opacity:0}}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.6)}}
+@keyframes fly{from{transform:translate(-80px,0)}50%{transform:translate(400px,-20px)}to{transform:translate(880px,10px)}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:.6}}
+@keyframes wiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+.a-cloud{animation:drift linear infinite}
+.a-wave{animation:waves 6s linear infinite}.a-wave2{animation:waves 9s linear infinite reverse}
+.a-bob{animation:bob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.a-tram{animation:tramgo 16s linear infinite}
+.a-bridge{animation:bridge 12s ease-in-out infinite;transform-origin:176px 300px}
+.a-blink{animation:blink 1.6s ease-in-out infinite}
+.a-spin{animation:spin 8s linear infinite;transform-box:fill-box;transform-origin:center}
+.a-spout{animation:spout 2.2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.a-flap{animation:flap .5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.a-fly{animation:fly 22s linear infinite}
+.a-hop{animation:hop 2.6s ease-in-out infinite}
+.a-glow{animation:glow 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}html.js .rv:not(.in){opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header style="display:flex;flex-direction:column;gap:16px">
-  <p class="kicker">KAOHSIUNG ・ 2026.12.6（日）・ 寶哥一日遊</p>
-  <h1>高雄一日遊攻略</h1>
-  <div class="ticket">
-    <div class="leg"><span class="tag">抵達 ・ 12/6（日）上午</span><span class="route"><b>10:00</b> 高雄國際機場</span><span class="meta">出關後搭捷運紅線進市區</span></div>
-    <div class="leg"><span class="tag">回程 ・ 12/6（日）晚上</span><span class="route"><b>21:00</b> 高鐵左營 → 台北</span><span class="meta">建議 20:30 前到站</span></div>
+
+<header class="hero">
+  <div class="hero-text">
+    <span class="kicker">KAOHSIUNG ・ 12/6（日）・ 寶哥一日遊</span>
+    <h1>高雄一日遊攻略</h1>
+    <p class="count" id="count">港都一日小旅行</p>
   </div>
-  <ul class="alerts">
-    <li><b>剛好遇到「2026 下酒祭 FEAT. 日本」</b>：只辦 12/5–12/6 兩天，在高流海風廣場 15:00–22:00，50 多攤台日美食、8 組演出，免費入場。晚餐直接在這裡吃。</li>
-    <li><b>高流 17 公尺粉紅聖誕樹</b> 17:30 點燈，18:00 起每 30 分鐘一場約 3 分鐘的燈光音樂秀。</li>
-    <li><b>大港橋 15:00 旋轉開合</b>，約 5 分鐘，排在駁二行程中間剛好。</li>
-    <li><b>同一天世運主場館有 AAA 頒獎典禮</b>（15:00 紅毯、17:00 開演），世運站就在左營站下一站，紅線和左營站人會很多。週日晚上北上高鐵本來就熱門，<b>回程車票請先訂好</b>。</li>
-  </ul>
-  <nav class="toc" aria-label="段落"><a href="#map">捷運路線圖</a><a href="#plan">行程</a><a href="#spots">打卡景點</a><a href="#food">小吃</a><a href="#notes">注意事項</a><a href="#list">清單</a></nav>
+  <svg class="scene" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice" role="img" aria-label="高雄港插畫：棧貳庫、大港橋、駁二倉庫、85 大樓、高流的鯨魚建築和粉紅聖誕樹，輕軌沿著港邊開過">
+    <defs>
+      <path id="wv" d="M0,0 q25,-10 50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 t50,0 v80 h-1000z"/>
+      <g id="gull"><path class="a-flap" d="M0,0 q7,-7 14,0 q7,-7 14,0" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--ink)"/></g>
+    </defs>
+    <!-- 星星（夜間模式才看得到） -->
+    <g style="fill:var(--star)"><circle cx="60" cy="40" r="1.6" class="a-blink"/><circle cx="210" cy="70" r="1.3"/><circle cx="380" cy="30" r="1.8" class="a-blink" style="animation-delay:.7s"/><circle cx="470" cy="85" r="1.2"/><circle cx="760" cy="40" r="1.6" class="a-blink" style="animation-delay:1.2s"/></g>
+    <!-- 太陽／月亮 -->
+    <circle cx="690" cy="92" r="62" class="a-glow" style="fill:var(--sun)"/>
+    <circle cx="690" cy="92" r="40" style="fill:var(--sun)"/>
+    <!-- 雲 -->
+    <g class="a-cloud" style="animation-duration:70s;animation-delay:-20s;fill:var(--cloud)" opacity=".85"><circle cx="0" cy="70" r="18"/><circle cx="22" cy="62" r="24"/><circle cx="48" cy="72" r="16"/><rect x="-6" y="70" width="62" height="16" rx="8"/></g>
+    <g class="a-cloud" style="animation-duration:95s;animation-delay:-62s;fill:var(--cloud)" opacity=".7"><circle cx="0" cy="120" r="12"/><circle cx="16" cy="114" r="17"/><circle cx="34" cy="121" r="11"/><rect x="-4" y="120" width="44" height="11" rx="5"/></g>
+    <!-- 海鷗 -->
+    <g class="a-fly"><use href="#gull" x="0" y="130"/><use href="#gull" x="36" y="112" transform="scale(.8)"/></g>
+    <!-- 遠景城市 -->
+    <g style="fill:var(--far)"><rect x="300" y="200" width="40" height="100" rx="4"/><rect x="345" y="175" width="30" height="125" rx="4"/><rect x="600" y="185" width="44" height="115" rx="4"/><rect x="650" y="210" width="36" height="90" rx="4"/><rect x="230" y="215" width="34" height="85" rx="4"/><rect x="740" y="195" width="40" height="105" rx="4"/></g>
+    <!-- 85 大樓 -->
+    <g style="fill:var(--near)">
+      <path d="M470,300 V150 h26 V300z M520,300 V150 h26 V300z M466,160 V112 q42,-30 84,0 V160z M496,112 V58 h24 V112z"/>
+      <rect x="506" y="22" width="4" height="38" rx="2"/>
+    </g>
+    <g style="fill:var(--win)"><rect x="476" y="170" width="6" height="8" rx="1" class="a-blink"/><rect x="484" y="200" width="6" height="8" rx="1"/><rect x="528" y="185" width="6" height="8" rx="1" class="a-blink" style="animation-delay:.8s"/><rect x="536" y="230" width="6" height="8" rx="1"/><rect x="504" y="80" width="8" height="8" rx="1" class="a-blink" style="animation-delay:.3s"/></g>
+    <!-- 岸邊 -->
+    <rect x="0" y="296" width="152" height="30" style="fill:var(--quay)"/>
+    <rect x="328" y="296" width="472" height="30" style="fill:var(--quay)"/>
+    <!-- 棧貳庫 -->
+    <g>
+      <path d="M18,300 V246 l20,-16 20,16 20,-16 20,16 20,-16 20,16 V300z" style="fill:var(--brick)"/>
+      <g style="fill:var(--win)"><path d="M30,300 v-26 a8,8 0 0 1 16,0 v26z"/><path d="M70,300 v-26 a8,8 0 0 1 16,0 v26z"/><path d="M110,300 v-26 a8,8 0 0 1 16,0 v26z"/></g>
+      <text x="78" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">KW2</text>
+    </g>
+    <!-- 駁二倉庫 -->
+    <g>
+      <path d="M345,300 V240 l24,-18 v18 l24,-18 v18 l24,-18 v18 h4 V300z" style="fill:var(--mustard)"/>
+      <path d="M425,300 V252 l20,-14 v14 l20,-14 v14 h2 V300z" style="fill:var(--teal)"/>
+      <circle cx="380" cy="272" r="10" fill="#fff" opacity=".8"/><circle cx="377" cy="270" r="2" style="fill:var(--ink)"/><circle cx="384" cy="270" r="2" style="fill:var(--ink)"/><path d="M376,275 q4,4 8,0" fill="none" stroke-width="1.6" style="stroke:var(--ink)"/>
+      <rect x="440" y="270" width="12" height="30" rx="3" style="fill:var(--win)"/>
+    </g>
+    <!-- 粉紅聖誕樹 -->
+    <g>
+      <path d="M582,300 l-40,0 26,-36 h-14 l24,-34 h-12 l16,-30 16,30 h-12 l24,34 h-14 l26,36z" style="fill:var(--pink)"/>
+      <rect x="578" y="300" width="8" height="2" style="fill:var(--ink)"/>
+      <g class="a-spin" style="transform-origin:582px 196px"><path d="M582,184 l3.5,8 8.5,.6 -6.5,5.5 2,8.3 -7.5,-4.5 -7.5,4.5 2,-8.3 -6.5,-5.5 8.5,-.6z" style="fill:var(--sun)"/></g>
+      <g style="fill:var(--sun)"><circle cx="574" cy="222" r="3" class="a-blink"/><circle cx="592" cy="240" r="3" class="a-blink" style="animation-delay:.4s"/><circle cx="566" cy="256" r="3" class="a-blink" style="animation-delay:.8s"/><circle cx="598" cy="276" r="3" class="a-blink" style="animation-delay:.2s"/><circle cx="560" cy="290" r="3" class="a-blink" style="animation-delay:1s"/><circle cx="584" cy="290" r="3" class="a-blink" style="animation-delay:.6s"/></g>
+    </g>
+    <!-- 高流鯨魚建築 -->
+    <g>
+      <g style="fill:#5BC3F0"><circle cx="668" cy="226" r="4" class="a-spout"/><circle cx="676" cy="222" r="3" class="a-spout" style="animation-delay:.5s"/><circle cx="660" cy="222" r="3" class="a-spout" style="animation-delay:1s"/></g>
+      <path d="M618,300 C616,262 640,236 682,238 C712,240 728,256 730,276 L748,262 L744,290 L730,292 C728,298 724,300 718,300z" fill="#fff" stroke-width="2" style="stroke:var(--line)"/>
+      <circle cx="642" cy="268" r="4" style="fill:var(--ink)"/><circle cx="643.5" cy="266.5" r="1.2" fill="#fff"/>
+      <ellipse cx="634" cy="280" rx="6" ry="3" style="fill:var(--pink)" opacity=".5"/>
+      <path d="M640,284 q8,6 16,0" fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--ink)"/>
+      <path d="M752,300 C752,280 764,268 782,270 C796,272 804,284 804,300z" fill="#fff" stroke-width="2" style="stroke:var(--line)"/>
+      <circle cx="766" cy="284" r="3" style="fill:var(--ink)"/>
+    </g>
+    <!-- 輕軌 -->
+    <rect x="0" y="303" width="800" height="3" style="fill:var(--muted)" opacity=".35"/>
+    <g class="a-tram">
+      <rect x="0" y="272" width="116" height="30" rx="12" style="fill:var(--g)"/>
+      <rect x="6" y="278" width="18" height="12" rx="4" style="fill:var(--win)"/><rect x="30" y="278" width="18" height="12" rx="4" style="fill:var(--win)"/><rect x="54" y="278" width="18" height="12" rx="4" style="fill:var(--win)"/><rect x="78" y="278" width="18" height="12" rx="4" style="fill:var(--win)"/>
+      <path d="M102,278 h6 a6,6 0 0 1 6,6 v6 h-12z" style="fill:var(--win)"/>
+      <circle cx="108" cy="296" r="2.5" style="fill:var(--sun)"/>
+      <rect x="0" y="294" width="116" height="3" fill="#fff" opacity=".7"/>
+    </g>
+    <!-- 海 -->
+    <rect x="0" y="318" width="800" height="82" style="fill:var(--water)"/>
+    <rect x="152" y="300" width="176" height="20" style="fill:var(--water)"/>
+    <g class="a-wave"><use href="#wv" x="0" y="330" style="fill:var(--wave)" opacity=".7"/></g>
+    <g class="a-wave2"><use href="#wv" x="-100" y="356" style="fill:var(--wave)" opacity=".5"/></g>
+    <!-- 大港橋 -->
+    <path d="M170,302 C164,236 176,170 204,128 L210,132 C188,176 180,238 184,302z" fill="#fff" stroke-width="1.5" style="stroke:var(--line)"/>
+    <g class="a-bridge">
+      <g stroke-width="1.4" style="stroke:var(--muted)" opacity=".8"><line x1="200" y1="140" x2="320" y2="300"/><line x1="190" y1="170" x2="290" y2="300"/><line x1="184" y1="205" x2="258" y2="300"/><line x1="181" y1="240" x2="228" y2="300"/></g>
+      <rect x="168" y="297" width="160" height="9" rx="4" fill="#fff" stroke-width="1.5" style="stroke:var(--line)"/>
+    </g>
+    <!-- 小船 -->
+    <g transform="translate(410 344)"><g class="a-bob">
+      <path d="M0,0 h70 l-10,16 h-50z" style="fill:var(--r)"/><rect x="18" y="-16" width="32" height="16" rx="4" fill="#fff"/><rect x="24" y="-12" width="8" height="7" rx="2" style="fill:var(--water)"/><rect x="36" y="-12" width="8" height="7" rx="2" style="fill:var(--water)"/><rect x="30" y="-26" width="5" height="10" style="fill:var(--ink)"/>
+    </g></g>
+    <!-- 標籤 -->
+    <g font-size="15" text-anchor="middle" style="font-family:var(--head)">
+      <g class="a-hop"><rect x="74" y="200" width="68" height="26" rx="13" style="fill:var(--surface)"/><text x="108" y="218" style="fill:var(--ink)">棧貳庫</text></g>
+      <g class="a-hop" style="animation-delay:.5s"><rect x="210" y="100" width="68" height="26" rx="13" style="fill:var(--surface)"/><text x="244" y="118" style="fill:var(--ink)">大港橋</text></g>
+      <g class="a-hop" style="animation-delay:1s"><rect x="360" y="190" width="54" height="26" rx="13" style="fill:var(--surface)"/><text x="387" y="208" style="fill:var(--ink)">駁二</text></g>
+      <g class="a-hop" style="animation-delay:1.5s"><rect x="640" y="160" width="54" height="26" rx="13" style="fill:var(--surface)"/><text x="667" y="178" style="fill:var(--ink)">高流</text></g>
+    </g>
+  </svg>
 </header>
 
+<main class="wrap">
+<div class="ticket rv">
+  <div class="leg"><span class="tag">抵達 ・ 12/6（日）上午</span><span class="route"><b>10:00</b> 高雄國際機場</span><span class="meta">出關後搭捷運紅線進市區</span></div>
+  <div class="leg"><span class="tag">回程 ・ 12/6（日）晚上</span><span class="route"><b>21:00</b> 高鐵左營 → 台北</span><span class="meta">建議 20:30 前到站</span></div>
+</div>
+
+<ul class="alerts">
+  <li class="rv"><span class="ico" style="background:var(--yellow-soft)"><svg viewBox="0 0 26 26"><path d="M5,9 h16 l-2,14 h-12z" fill="#fff" stroke-width="2" style="stroke:var(--ink)"/><path d="M6,9 q0,-5 7,-5 q7,0 7,5" style="fill:var(--sun)"/><circle cx="10" cy="15" r="1.4" style="fill:var(--ink)"/><circle cx="16" cy="15" r="1.4" style="fill:var(--ink)"/></svg></span><span><b>剛好遇到「2026 下酒祭 FEAT. 日本」</b>：只辦 12/5–12/6 兩天，在高流海風廣場 15:00–22:00，50 多攤台日美食、8 組演出，免費入場。晚餐直接在這裡吃。</span></li>
+  <li class="rv"><span class="ico" style="background:var(--pink-soft)"><svg viewBox="0 0 26 26"><path d="M13,3 l8,10 h-4 l6,9 h-20 l6,-9 h-4z" style="fill:var(--pink)"/><circle cx="11" cy="14" r="1.5" style="fill:var(--sun)"/><circle cx="15" cy="18" r="1.5" style="fill:var(--sun)"/></svg></span><span><b>高流 17 公尺粉紅聖誕樹</b> 17:30 點燈，18:00 起每 30 分鐘一場約 3 分鐘的燈光音樂秀。</span></li>
+  <li class="rv"><span class="ico" style="background:var(--sea-soft)"><svg viewBox="0 0 26 26"><path d="M7,22 C5,15 7,8 12,3 L14,4 C10,9 9,15 10,22z" fill="#fff" stroke-width="1.5" style="stroke:var(--sea)"/><rect x="4" y="21" width="20" height="3" rx="1.5" style="fill:var(--sea)"/></svg></span><span><b>大港橋 15:00 旋轉開合</b>，約 5 分鐘，排在駁二行程中間剛好。</span></li>
+  <li class="rv"><span class="ico" style="background:var(--pink-soft)"><svg viewBox="0 0 26 26"><path d="M13,3 l3,6.5 7,.8 -5.2,4.8 1.5,7 -6.3,-3.6 -6.3,3.6 1.5,-7 -5.2,-4.8 7,-.8z" style="fill:var(--pink)"/></svg></span><span><b>同一天世運主場館有 AAA 頒獎典禮</b>（15:00 紅毯、17:00 開演），世運站就在左營站下一站，紅線和左營站人會很多。週日晚上北上高鐵本來就熱門，<b>回程車票請先訂好</b>。</span></li>
+</ul>
+
+<nav class="toc rv" aria-label="段落"><a href="#map">捷運路線圖</a><a href="#plan">行程</a><a href="#spots">打卡景點</a><a href="#food">小吃</a><a href="#notes">注意事項</a><a href="#list">清單</a></nav>
+
 <section id="map">
-  <h2>捷運路線圖 <small>MRT ・ LRT</small></h2>
-  <p class="lead">整天只會用到 3 條線：<span class="line lr">紅線</span><span class="line lo">橘線</span><span class="line lg">環狀輕軌</span>。點右邊每一段，路線圖上會亮起那段要搭的路。</p>
-  <div class="mapbox">
+  <h2 class="rv"><span class="badge" style="background:var(--r)"><svg viewBox="0 0 28 28"><rect x="6" y="4" width="16" height="17" rx="5" fill="#fff"/><rect x="9" y="8" width="10" height="5" rx="1.5" style="fill:var(--r)"/><circle cx="10.5" cy="17" r="1.5" style="fill:var(--r)"/><circle cx="17.5" cy="17" r="1.5" style="fill:var(--r)"/><path d="M9,21 l-3,4 M19,21 l3,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>捷運路線圖</h2>
+  <p class="lead rv">整天只會用到 3 條線：<span class="line lr">紅線</span><span class="line lo">橘線</span><span class="line lg">環狀輕軌</span>。路線圖會自己一段一段播放，也可以點右邊任一段。</p>
+  <div class="mapbox rv">
     <div class="map"><svg id="svg" viewBox="0 0 420 470" role="img" aria-label="高雄捷運紅線、橘線與環狀輕軌示意圖，標出本日會用到的車站"></svg></div>
-    <ol class="legs" id="legs"></ol>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <ol class="legs" id="legs"></ol>
+      <div class="mapbar"><span>示意圖，距離不照比例</span><button class="play" id="play" type="button">暫停播放</button></div>
+    </div>
   </div>
-  <p class="mapnote">示意圖只畫出今天會經過的車站，距離不照比例。實際以站內指標為準。</p>
 </section>
 
 <section id="plan">
-  <h2>行程 <small>ITINERARY</small></h2>
-  <p class="lead">以「早上寄行李、全程搭捷運＋走路」安排。駁二、大港橋、高流都在港邊，彼此走路 10–15 分鐘。</p>
+  <h2 class="rv"><span class="badge" style="background:var(--o)"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="#fff"/><path d="M14,8 v6 l4,3" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--o)"/></svg></span>行程</h2>
+  <p class="lead rv">早上寄行李，全程搭捷運加走路。駁二、大港橋、高流都在港邊，彼此走路 10–15 分鐘。往下捲，小輕軌會跟著你走。</p>
+  <div class="track" id="track">
+    <div class="rail" aria-hidden="true"><i id="railfill"></i>
+      <svg class="tram" id="tram" viewBox="0 0 32 38"><rect x="3" y="2" width="26" height="30" rx="9" style="fill:var(--g)"/><rect x="7" y="7" width="18" height="10" rx="3" style="fill:var(--win)"/><circle cx="12" cy="22" r="1.8" style="fill:var(--ink)"/><circle cx="20" cy="22" r="1.8" style="fill:var(--ink)"/><path d="M13,26 q3,2.5 6,0" fill="none" stroke-width="1.6" stroke-linecap="round" style="stroke:var(--ink)"/><circle cx="9" cy="25" r="2" style="fill:var(--pink)" opacity=".5"/><circle cx="23" cy="25" r="2" style="fill:var(--pink)" opacity=".5"/><path d="M8,32 l-3,5 M24,32 l3,5" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--ink)"/></svg>
+    </div>
 
-  <article class="day">
-    <div class="dayhead"><span class="daynum" style="background:var(--r)">上午</span><h3>落地・進市區・寄行李</h3></div>
-    <ol class="tl">
-      <li><time>10:00</time><div><b>抵達高雄國際機場</b><span class="tip">國際線出關、領行李約 40–60 分鐘；國內線約 15 分鐘。出口跟著「捷運」指標走，車站就在航廈旁。</span></div></li>
-      <li><time>10:50</time><div><b>捷運紅線 高雄國際機場 → 美麗島</b><span class="move">紅線往岡山方向，6 站約 16 分鐘</span><button class="golink" data-leg="1">看路線</button></div></li>
-      <li><time>11:10</time><div><b>美麗島站：寄行李＋光之穹頂</b><span class="tip">轉橘線的月台層（B2）有電子置物櫃，在閘門內，轉車時順手放；大型 50 元、小型 30 元，每 4 小時計一次。抬頭就是光之穹頂，拍完再轉車。</span></div></li>
-      <li><time>11:30</time><div><b>捷運橘線 美麗島 → 鹽埕埔</b><span class="move">往西子灣方向，2 站約 5 分鐘</span><button class="golink" data-leg="2">看路線</button></div></li>
-    </ol>
-    <details class="alt"><summary>行李很少的話</summary><ul><li>只有背包可以不寄，直接坐到鹽埕埔。晚上一樣從鹽埕埔搭橘線轉紅線到左營。</li></ul></details>
-  </article>
+    <article class="day rv" style="--c:var(--r)">
+      <div class="dayhead"><span class="daynum">上午</span><h3>落地・進市區・寄行李</h3></div>
+      <ol class="tl">
+        <li><time>10:00</time><div><b>抵達高雄國際機場</b><span class="tip">國際線出關、領行李約 40–60 分鐘；國內線約 15 分鐘。出口跟著「捷運」指標走，車站就在航廈旁。</span></div></li>
+        <li><time>10:50</time><div><b>捷運紅線 高雄國際機場 → 美麗島</b><span class="move">紅線往岡山方向，6 站約 16 分鐘</span><button class="golink" data-leg="1">看路線</button></div></li>
+        <li><time>11:10</time><div><b>美麗島站：寄行李＋光之穹頂</b><span class="tip">轉橘線的月台層（B2）有電子置物櫃，在閘門內，轉車時順手放；大型 50 元、小型 30 元，每 4 小時計一次。抬頭就是光之穹頂，拍完再轉車。</span></div></li>
+        <li><time>11:30</time><div><b>捷運橘線 美麗島 → 鹽埕埔</b><span class="move">往西子灣方向，2 站約 5 分鐘</span><button class="golink" data-leg="2">看路線</button></div></li>
+      </ol>
+      <details class="alt"><summary>行李很少的話</summary><ul><li>只有背包可以不寄，直接坐到鹽埕埔。晚上一樣從鹽埕埔搭橘線轉紅線到左營。</li></ul></details>
+    </article>
 
-  <article class="day">
-    <div class="dayhead"><span class="daynum" style="background:var(--o)">中午</span><h3>鹽埕老街區吃午餐</h3></div>
-    <ol class="tl">
-      <li><time>11:40</time><div><b>鹽埕午餐</b><span class="tip">走路範圍內的老字號：鴨肉珍鴨肉飯、港園牛肉麵、北港蔡三代筒仔米糕（12:00 開）。清單在下方「小吃」。</span></div></li>
-      <li><time>12:40</time><div><b>飯後一杯奶茶或一碗冰</b><span class="tip">樺達奶茶總店（新樂街）、高雄婆婆冰（七賢三路），都在鹽埕。</span></div></li>
-      <li><time>13:00</time><div><b>高雄漫畫圖書館（順路可選）</b><span class="tip">11/12 剛開幕，舊高雄國際會議中心改建，3.2 萬冊漫畫，免費參觀。</span></div></li>
-    </ol>
-  </article>
+    <article class="day rv" style="--c:var(--o)">
+      <div class="dayhead"><span class="daynum">中午</span><h3>鹽埕老街區吃午餐</h3></div>
+      <ol class="tl">
+        <li><time>11:40</time><div><b>鹽埕午餐</b><span class="tip">走路範圍內的老字號：鴨肉珍鴨肉飯、港園牛肉麵、北港蔡三代筒仔米糕（12:00 開）。清單在下方「小吃」。</span></div></li>
+        <li><time>12:40</time><div><b>飯後一杯奶茶或一碗冰</b><span class="tip">樺達奶茶總店（新樂街）、高雄婆婆冰（七賢三路），都在鹽埕。</span></div></li>
+        <li><time>13:00</time><div><b>高雄漫畫圖書館（順路可選）</b><span class="tip">11/12 剛開幕，舊高雄國際會議中心改建，3.2 萬冊漫畫，免費參觀。</span></div></li>
+      </ol>
+    </article>
 
-  <article class="day">
-    <div class="dayhead"><span class="daynum" style="background:var(--sea)">下午</span><h3>駁二・大港橋・棧貳庫</h3></div>
-    <ol class="tl">
-      <li><time>13:20</time><div><b>駁二藝術特區</b><span class="move">鹽埕埔站走路約 5 分鐘</span><button class="golink" data-leg="3">看路線</button><span class="tip">大勇區倉庫群、裝置藝術、文創小店；12 月週末 14:00–20:00 有市集。</span></div></li>
-      <li><time>14:45</time><div><b>大港橋等開合</b><span class="pill">15:00</span><span class="tip">提早 15 分鐘到橋邊卡位。旋轉時橋上會淨空，從棧貳庫前的岸邊拍最完整。</span></div></li>
-      <li><time>15:15</time><div><b>棧貳庫 KW2 ＋ 港邊散步</b><span class="tip">港口倉庫改建的商場，有伴手禮、咖啡和港景座位；旁邊是哈瑪星鐵道文化園區的大草地。</span></div></li>
-      <li><time>16:15</time><div><b>前往高雄流行音樂中心</b><span class="move">輕軌 駁二大義 → 真愛碼頭 1 站，或沿港邊走約 10 分鐘</span><button class="golink" data-leg="4">看路線</button></div></li>
-    </ol>
-  </article>
+    <article class="day rv" style="--c:var(--sea)">
+      <div class="dayhead"><span class="daynum">下午</span><h3>駁二・大港橋・棧貳庫</h3></div>
+      <ol class="tl">
+        <li><time>13:20</time><div><b>駁二藝術特區</b><span class="move">鹽埕埔站走路約 5 分鐘</span><span class="tip">大勇區倉庫群、裝置藝術、文創小店；12 月週末 14:00–20:00 有市集。</span><button class="golink" data-leg="3">看路線</button></div></li>
+        <li><time>14:45</time><div><b>大港橋等開合</b> <span class="pill">15:00</span><span class="tip">提早 15 分鐘到橋邊卡位。旋轉時橋上會淨空，從棧貳庫前的岸邊拍最完整。</span></div></li>
+        <li><time>15:15</time><div><b>棧貳庫 KW2 ＋ 港邊散步</b><span class="tip">港口倉庫改建的商場，有伴手禮、咖啡和港景座位；旁邊是哈瑪星鐵道文化園區的大草地。</span></div></li>
+        <li><time>16:15</time><div><b>前往高雄流行音樂中心</b><span class="move">輕軌 駁二大義 → 真愛碼頭 1 站，或沿港邊走約 10 分鐘</span><button class="golink" data-leg="4">看路線</button></div></li>
+      </ol>
+    </article>
 
-  <article class="day">
-    <div class="dayhead"><span class="daynum" style="background:var(--pink)">傍晚</span><h3>高流・下酒祭・粉紅聖誕樹</h3></div>
-    <ol class="tl">
-      <li><time>16:30</time><div><b>下酒祭＋金光糖果市</b><span class="tip">下酒祭在海風廣場（15:00–22:00）；珊瑚礁群那邊是高流聖誕趴「金光糖果市」（週六日 15:00–21:00）。</span></div></li>
-      <li><time>17:10</time><div><b>港邊看夕陽</b><span class="tip">12 月初日落約 17:10，鯨魚堤岸一帶面向港口，夕陽後海音館和高流建築會亮燈。</span></div></li>
-      <li><time>17:30</time><div><b>聖誕樹點燈・晚餐</b><span class="tip">晚餐在下酒祭攤位吃，台式下酒菜、日本各地小吃都有。</span></div></li>
-      <li><time>18:00</time><div><b>粉紅聖誕樹燈光秀</b><span class="tip">18:00、18:30、19:00 都有，每場約 3 分鐘，看一場就好。</span></div></li>
-    </ol>
-  </article>
+    <article class="day rv" style="--c:var(--pink)">
+      <div class="dayhead"><span class="daynum">傍晚</span><h3>高流・下酒祭・粉紅聖誕樹</h3></div>
+      <ol class="tl">
+        <li><time>16:30</time><div><b>下酒祭＋金光糖果市</b><span class="tip">下酒祭在海風廣場（15:00–22:00）；珊瑚礁群那邊是高流聖誕趴「金光糖果市」（週六日 15:00–21:00）。</span></div></li>
+        <li><time>17:10</time><div><b>港邊看夕陽</b><span class="tip">12 月初日落約 17:10，鯨魚堤岸一帶面向港口，夕陽後高流的建築會亮燈。</span></div></li>
+        <li><time>17:30</time><div><b>聖誕樹點燈・晚餐</b><span class="tip">晚餐在下酒祭攤位吃，台式下酒菜、日本各地小吃都有。</span></div></li>
+        <li><time>18:00</time><div><b>粉紅聖誕樹燈光秀</b><span class="tip">18:00、18:30、19:00 都有，每場約 3 分鐘，看一場就好。</span></div></li>
+      </ol>
+    </article>
 
-  <article class="day">
-    <div class="dayhead"><span class="daynum" style="background:var(--muted)">晚上</span><h3>回程搭高鐵</h3></div>
-    <ol class="tl">
-      <li><time>19:20</time><div><b>走回鹽埕埔站</b><span class="move">約 15 分鐘；累了可以叫計程車直接到美麗島站</span><button class="golink" data-leg="5">看路線</button></div></li>
-      <li><time>19:40</time><div><b>橘線到美麗島，取行李，轉紅線往岡山</b><span class="move">美麗島 → 左營 6 站約 15 分鐘</span></div></li>
-      <li><time>20:15</time><div><b>抵達左營站</b><span class="tip">捷運左營站和高鐵左營站在同一棟，跟著指標走。站內有便利商店和伴手禮店，可以買車上吃的。</span></div></li>
-      <li><time>21:00</time><div><b>高鐵北上回台北</b></div></li>
-    </ol>
-    <details class="alt"><summary>時間抓不準時</summary><ul><li>19:30 前一定要從高流出發。AAA 散場人潮會在比較晚的時間，但紅線往左營方向還是可能比平常擠。</li><li>來不及走路就叫計程車到美麗島站，約 10 分鐘。</li></ul></details>
-  </article>
+    <article class="day rv" style="--c:var(--muted)">
+      <div class="dayhead"><span class="daynum">晚上</span><h3>回程搭高鐵</h3></div>
+      <ol class="tl">
+        <li><time>19:20</time><div><b>走回鹽埕埔站</b><span class="move">約 15 分鐘；累了可以叫計程車直接到美麗島站</span><button class="golink" data-leg="5">看路線</button></div></li>
+        <li><time>19:40</time><div><b>橘線到美麗島，取行李，轉紅線往岡山</b><span class="move">美麗島 → 左營 6 站約 15 分鐘</span></div></li>
+        <li><time>20:15</time><div><b>抵達左營站</b><span class="tip">捷運左營站和高鐵左營站在同一棟，跟著指標走。站內有便利商店和伴手禮店，可以買車上吃的。</span></div></li>
+        <li><time>21:00</time><div><b>高鐵北上回台北</b><span class="tip">一路順風，下次再來玩！</span></div></li>
+      </ol>
+      <details class="alt"><summary>時間抓不準時</summary><ul><li>19:30 前一定要從高流出發。AAA 散場人潮會在比較晚的時間，但紅線往左營方向還是可能比平常擠。</li><li>來不及走路就叫計程車到美麗島站，約 10 分鐘。</li></ul></details>
+    </article>
+  </div>
 </section>
 
 <section id="spots">
-  <h2>打卡景點 <small>PHOTO SPOTS</small></h2>
-  <p class="lead">照著行程的順序排。點「看照片」會開 Google 圖片，「導航」會開 Google 地圖。</p>
+  <h2 class="rv"><span class="badge" style="background:var(--sea)"><svg viewBox="0 0 28 28"><rect x="4" y="8" width="20" height="15" rx="4" fill="#fff"/><rect x="10" y="5" width="8" height="5" rx="2" fill="#fff"/><circle cx="14" cy="15.5" r="4.5" style="fill:var(--sea)"/><circle cx="14" cy="15.5" r="2" fill="#fff"/></svg></span>打卡景點</h2>
+  <p class="lead rv">照著行程的順序排。「看照片」會開 Google 圖片，「導航」會開 Google 地圖。</p>
   <div class="grid" id="spotCards"></div>
 </section>
 
 <section id="food">
-  <h2>沿途小吃 <small>EAT</small></h2>
-  <p class="lead">都在鹽埕、駁二走路範圍內，挑星期日有開的店。價格、時間依美食媒體整理，出發前用 Google 地圖再確認一次。</p>
-  <div class="chips" id="foodChips" role="group" aria-label="篩選類別"></div>
+  <h2 class="rv"><span class="badge" style="background:var(--sun)"><svg viewBox="0 0 28 28"><path d="M4,13 h20 a10,10 0 0 1 -20,0z" fill="#fff"/><path d="M10,9 q-2,-3 0,-6 M15,9 q-2,-3 0,-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="17" r="1.3" style="fill:var(--ink)"/><circle cx="17" cy="17" r="1.3" style="fill:var(--ink)"/></svg></span>沿途小吃</h2>
+  <p class="lead rv">都在鹽埕、駁二走路範圍內，挑星期日有開的店。價格、時間依美食媒體整理，出發前用 Google 地圖再確認一次。</p>
+  <div class="chips rv" id="foodChips" role="group" aria-label="篩選類別"></div>
   <ul class="food" id="foodList"></ul>
 </section>
 
 <section id="notes">
-  <h2>注意事項 <small>TIPS</small></h2>
+  <h2 class="rv"><span class="badge" style="background:var(--g)"><svg viewBox="0 0 28 28"><rect x="6" y="4" width="16" height="20" rx="3" fill="#fff"/><path d="M10,10 h8 M10,14 h8 M10,18 h5" stroke-width="2" stroke-linecap="round" style="stroke:var(--g)"/></svg></span>注意事項</h2>
   <div class="grid">
-    <div class="card">
+    <div class="card rv">
       <span class="k">捷運怎麼搭</span>
       <ul>
         <li>一卡通、悠遊卡、iPass 都能刷，最方便。</li>
@@ -221,7 +384,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
         <li>輕軌在月台的感應機刷卡就能上車，班距約 10 分鐘。</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card rv">
       <span class="k">寄放行李</span>
       <ul>
         <li>美麗島站 B2 往西子灣方向（洗手間旁）：大型 14 格、中型 28 格；往大寮方向也有一組。</li>
@@ -230,7 +393,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
         <li>週日人多，萬一滿了，往大寮方向那組也看一下。</li>
       </ul>
     </div>
-    <div class="card warn">
+    <div class="card warn rv">
       <span class="k">12/6 人潮提醒</span>
       <ul>
         <li>AAA 2026 在世運主場館（世運站，左營下一站），下午起紅線北段很擠。</li>
@@ -238,7 +401,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
         <li><b>回程高鐵票先訂好，指定座位。</b>週日晚上北上很快賣完。</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card rv">
       <span class="k">天氣與穿搭</span>
       <ul>
         <li>12 月高雄白天約 24–26°C、晚上約 18–20°C，乾季少下雨。</li>
@@ -247,7 +410,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
         <li>全天大約要走 1 萬步以上，穿好走的鞋。</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card rv">
       <span class="k">下雨備案</span>
       <ul>
         <li>高雄漫畫圖書館：室內、免費，可以坐下來看書喝咖啡。</li>
@@ -255,7 +418,7 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
         <li>美麗島站光之穹頂可以多待一下。</li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card rv">
       <span class="k">還想多看一個點</span>
       <ul>
         <li><b>中央公園「2026 高雄聖誕生活節」</b>：26 公尺應援手燈聖誕樹，17:30 點燈，每半小時有雪花泡泡燈光秀，週末有耶誕小鎮市集。</li>
@@ -266,22 +429,40 @@ footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);paddin
 </section>
 
 <section id="list">
-  <h2>出發清單 <small>CHECKLIST</small></h2>
+  <h2 class="rv"><span class="badge" style="background:var(--pink)"><svg viewBox="0 0 28 28"><rect x="5" y="5" width="18" height="18" rx="5" fill="#fff"/><path d="M9,14 l3.5,3.5 L19,10" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--pink)"/></svg></span>出發清單</h2>
+  <div class="bar rv"><i id="barfill"></i></div>
   <p class="progress" id="prog"></p>
-  <ul class="check" id="check"></ul>
+  <ul class="check rv" id="check"></ul>
 </section>
 
 <footer>
-  <p>資料整理於 2026 年 12 月 2 日。活動時間、營業時間與票價可能變動，出發前請再確認官方公告。</p>
+  <p>資料整理於 2026 年 12 月 2 日。活動時間、營業時間與票價可能變動，出發前請再確認官方公告。插畫為示意。</p>
   <p>參考：<a href="https://www.nownews.com/news/6892009" target="_blank" rel="noopener">NOWnews 高雄聖誕生活節</a>、<a href="https://www.marieclaire.com.tw/lifestyle/travel/97130" target="_blank" rel="noopener">Marie Claire 高雄聖誕攻略</a>、<a href="https://www.ctee.com.tw/news/20261106700723-431401" target="_blank" rel="noopener">工商時報 下酒祭</a>、<a href="https://n.yam.com/Article/20261201842525" target="_blank" rel="noopener">蕃新聞 高雄 12 月</a>、<a href="https://cna.com.tw/news/aloc/202611120145.aspx" target="_blank" rel="noopener">中央社 漫畫圖書館</a>、<a href="https://supertaste.tvbs.com.tw/food/345960" target="_blank" rel="noopener">食尚玩家 鹽埕美食</a>、<a href="https://ecbonist.ecbo.io/luggage-storage-and-coin-lockers-around-formosa-boulevard-station-2" target="_blank" rel="noopener">美麗島站置物櫃</a>。</p>
 </footer>
-</div>
+</main>
 
 <script>
 {
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gm=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
 const gi=q=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent(q);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ── 倒數 ── */
+const countEl=document.getElementById("count");
+function tick(){
+ const start=Date.UTC(2026,11,6,2,0),end=Date.UTC(2026,11,6,13,0),now=Date.now();
+ if(now<start){const m=Math.floor((start-now)/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
+  countEl.innerHTML=`距離出發還有<b>${d}</b>天<b>${h}</b>小時`}
+ else if(now<end)countEl.innerHTML=`今天就是出發日，<b>玩得開心！</b>`;
+ else countEl.textContent="旅程結束了，高雄下次見！";
+}
+tick();setInterval(tick,60000);
+
+/* ── 捲動出現 ── */
+const revealIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");revealIO.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+function watch(root){root.querySelectorAll(".rv:not(.in)").forEach(el=>revealIO.observe(el))}
+watch(document);
 
 /* ── 路線圖 ── */
 const ST={
@@ -289,77 +470,117 @@ const ST={
  R10:{x:320,y:240,n:"美麗島",c:"x",a:"r"},R9:{x:320,y:290,n:"中央公園",c:"r",a:"r",minor:1},R8:{x:320,y:335,n:"三多商圈",c:"r",a:"r",minor:1},
  R6:{x:320,y:385,n:"凱旋",c:"r",a:"r",minor:1},R4:{x:320,y:440,n:"高雄國際機場",c:"r",a:"r"},
  O4:{x:262,y:240,n:"市議會",c:"o",a:"t",minor:1},O2:{x:160,y:240,n:"鹽埕埔",c:"o",a:"t"},O1:{x:70,y:240,n:"西子灣",c:"o",a:"t",minor:1},
- C14:{x:62,y:300,n:"哈瑪星",c:"g",a:"b",minor:1,nolabel:1},C13:{x:110,y:312,n:"駁二蓬萊",c:"g",a:"b",minor:1,nolabel:1},C12:{x:158,y:318,n:"駁二大義",c:"g",a:"b"},
- C11:{x:216,y:324,n:"真愛碼頭",c:"g",a:"b"},C10:{x:244,y:345,n:"光榮碼頭",c:"g",a:"l",minor:1,nolabel:1},C9:{x:256,y:375,n:"旅運中心",c:"g",a:"l",minor:1,nolabel:1}
+ C14:{x:62,y:300,c:"g",minor:1,nolabel:1},C13:{x:110,y:312,c:"g",minor:1,nolabel:1},C12:{x:158,y:318,n:"駁二大義",c:"g",a:"b"},
+ C11:{x:216,y:324,n:"真愛碼頭",c:"g",a:"b"},C10:{x:244,y:345,c:"g",minor:1,nolabel:1},C9:{x:256,y:375,c:"g",minor:1,nolabel:1}
 };
 const P=(...k)=>k.map(s=>ST[s].x+","+ST[s].y).join(" ");
 const LEGS=[
  {t:"機場 → 美麗島",line:["lr","紅線"],d:"往岡山方向，約 16 分鐘。美麗島站寄行李。",segs:[["r",P("R4","R6","R8","R9","R10")]],st:["R4","R10"]},
  {t:"美麗島 → 鹽埕埔",line:["lo","橘線"],d:"往西子灣方向 2 站，約 5 分鐘。出站就是鹽埕老街區。",segs:[["o",P("R10","O4","O2")]],st:["R10","O2"]},
  {t:"鹽埕 → 駁二 → 大港橋",line:["lw","步行"],d:"鹽埕埔站走到駁二約 5 分鐘，再沿港邊走到大港橋、棧貳庫。",segs:[["w","160,240 150,285 112,330 95,345"]],st:["O2"]},
- {t:"駁二大義 → 真愛碼頭",line:["lg","輕軌"],d:"1 站約 3 分鐘；也可沿港邊步道走約 10 分鐘到高流。",segs:[["g",P("C12","C11")],["w","95,345 135,334 158,318"]],st:["C12","C11"]},
- {t:"高流 → 鹽埕埔 → 美麗島 → 左營",line:["lw","步行"],d:"走回鹽埕埔約 15 分鐘，橘線到美麗島取行李，轉紅線往岡山到左營，合計約 40 分鐘。",segs:[["w","216,340 196,290 166,246"],["o",P("O2","O4","R10")],["r",P("R10","R11","R14","R16")]],st:["O2","R10","R16"],extra:["lo","lr"]}
+ {t:"駁二大義 → 真愛碼頭",line:["lg","輕軌"],d:"1 站約 3 分鐘；也可沿港邊步道走約 10 分鐘到高流。",segs:[["w","95,345 135,334 158,318"],["g",P("C12","C11")]],st:["C12","C11"]},
+ {t:"高流 → 鹽埕埔 → 美麗島 → 左營",line:["lw","步行"],extra:[["lo","橘線"],["lr","紅線"]],d:"走回鹽埕埔約 15 分鐘，橘線到美麗島取行李，轉紅線往岡山到左營，合計約 40 分鐘。",segs:[["w","216,340 196,290 166,246"],["o",P("O2","O4","R10")],["r",P("R10","R11","R14","R16")]],st:["O2","R10","R16"]}
 ];
-const svg=document.getElementById("svg"),legsEl=document.getElementById("legs");
+const svg=document.getElementById("svg"),legsEl=document.getElementById("legs"),playBtn=document.getElementById("play");
 let cur=0;
 function drawMap(){
  const L=cur?LEGS[cur-1]:null;
  const on=new Set(L?L.st:["R4","R10","O2","C12","C11","R16"]);
  const dim=L?0.28:1;
- let h=`<path d="M0,352 C60,345 120,352 180,356 C215,360 232,372 238,400 L240,470 L0,470Z" style="fill:var(--water)"/>`+
-  `<path d="M228,40 C226,120 236,190 228,250 C222,300 214,330 212,356" fill="none" style="stroke:var(--water)" stroke-width="9" stroke-linecap="round"/>`+
+ let h=`<rect width="420" height="470" style="fill:var(--sea-soft)" opacity=".35"/>`+
+  `<path d="M0,352 C60,345 120,352 180,356 C215,360 232,372 238,400 L240,470 L0,470Z" style="fill:var(--water)" opacity=".55"/>`+
+  `<path d="M228,40 C226,120 236,190 228,250 C222,300 214,330 212,356" fill="none" style="stroke:var(--water)" stroke-width="9" stroke-linecap="round" opacity=".55"/>`+
   `<text x="236" y="120" font-size="12" style="fill:var(--sea)">愛河</text>`+
-  `<text x="40" y="420" font-size="13" style="fill:var(--sea)" letter-spacing="3">高雄港</text>`+
+  `<text x="40" y="430" font-size="14" style="fill:var(--sea);font-family:var(--head)" letter-spacing="3">高雄港</text>`+
   `<text x="104" y="200" font-size="13" font-weight="700" style="fill:var(--muted)">鹽埕</text>`+
   `<text x="70" y="372" font-size="12" font-weight="700" style="fill:var(--ink)">棧貳庫・大港橋</text>`+
   `<text x="108" y="292" font-size="12" font-weight="700" style="fill:var(--ink)">駁二</text>`+
   `<text x="160" y="400" font-size="12" font-weight="700" style="fill:var(--pink)">高流・聖誕樹</text>`+
   `<text x="334" y="259" font-size="11" style="fill:var(--muted)">光之穹頂</text>`;
- // 基本路線
  h+=`<g opacity="${dim}">`+
-  `<polyline points="${P("R4","R6","R8","R9","R10","R11","R14","R16")}" fill="none" style="stroke:var(--r)" stroke-width="6" stroke-linecap="round"/>`+
-  `<polyline points="${P("O1","O2","O4","R10")} 400,240" fill="none" style="stroke:var(--o)" stroke-width="6" stroke-linecap="round"/>`+
-  `<polyline points="70,262 ${P("C14","C13","C12","C11","C10","C9")} 262,405" fill="none" style="stroke:var(--g)" stroke-width="5" stroke-linecap="round"/>`+
-  `<polyline points="262,405 270,430" fill="none" style="stroke:var(--g)" stroke-width="5" stroke-dasharray="2 7" stroke-linecap="round"/>`+
-  `</g>`;
- if(L)L.segs.forEach(([c,pts])=>{
-  const col=c==="w"?"var(--ink)":`var(--${c})`;
-  h+=`<polyline class="hl" points="${pts}" fill="none" style="stroke:${col}" stroke-width="${c==="w"?4:9}" stroke-linecap="round" stroke-linejoin="round" ${c==="w"?'stroke-dasharray="1 8"':""}/>`;
+  `<polyline points="${P("R4","R6","R8","R9","R10","R11","R14","R16")}" fill="none" style="stroke:var(--r)" stroke-width="7" stroke-linecap="round"/>`+
+  `<polyline points="${P("O1","O2","O4","R10")} 400,240" fill="none" style="stroke:var(--o)" stroke-width="7" stroke-linecap="round"/>`+
+  `<polyline points="62,262 ${P("C14","C13","C12","C11","C10","C9")} 262,405" fill="none" style="stroke:var(--g)" stroke-width="6" stroke-linecap="round"/>`+
+  `<polyline points="262,405 270,430" fill="none" style="stroke:var(--g)" stroke-width="6" stroke-dasharray="2 8" stroke-linecap="round"/></g>`;
+ let dots="";
+ if(L)L.segs.forEach(([c,pts],i)=>{
+  const col=c==="w"?"var(--ink)":`var(--${c})`,walk=c==="w";
+  h+=`<polyline points="${pts}" fill="none" style="stroke:${col}" stroke-width="${walk?4:10}" stroke-linecap="round" stroke-linejoin="round" ${walk?'stroke-dasharray="1 8"':""}>${walk&&!RM?'<animate attributeName="stroke-dashoffset" from="18" to="0" dur=".8s" repeatCount="indefinite"/>':""}</polyline>`;
+  if(!RM){const d="M"+pts.trim().split(/\s+/).join(" L");
+   dots+=`<circle r="${walk?5:7}" fill="#fff" style="stroke:${col}" stroke-width="3"><animateMotion dur="${2+i*.3}s" repeatCount="indefinite" path="${d}"/></circle>`}
  });
  for(const [k,s] of Object.entries(ST)){
   const act=on.has(k);if(L&&!act&&s.minor)continue;
-  const col=s.c==="x"?"var(--ink)":`var(--${s.c})`;
-  const r=act?8:5;
-  h+=`<circle cx="${s.x}" cy="${s.y}" r="${r}" style="fill:var(--surface);stroke:${col}" stroke-width="${act?4:3}" opacity="${act||!L?1:dim}"/>`;
-  const fw=act?700:400,fs=act?13:11.5,fc=act?"var(--ink)":"var(--muted)";
-  let tx=s.x,ty=s.y,an="start";
+  const col=s.c==="x"?"var(--ink)":`var(--${s.c})`,o=act||!L?1:dim;
+  h+=`<circle cx="${s.x}" cy="${s.y}" r="${act?8:5}" style="fill:var(--surface);stroke:${col}" stroke-width="${act?4:3}" opacity="${o}"/>`;
   if(s.nolabel)continue;
-  if(s.a==="r"){tx=s.x+14;ty=s.y+4.5}else if(s.a==="l"){tx=s.x-12;ty=s.y+4.5;an="end"}else if(s.a==="t"){ty=s.y-13;an="middle"}else{ty=s.y+22;an="middle"}
+  let tx=s.x,ty=s.y,an="start";
+  if(s.a==="r"){tx=s.x+14;ty=s.y+4.5}else if(s.a==="t"){ty=s.y-13;an="middle"}else{ty=s.y+22;an="middle"}
   if(k==="R10"){tx=s.x+14;ty=s.y-8}
-  h+=`<text x="${tx}" y="${ty}" font-size="${fs}" font-weight="${fw}" text-anchor="${an}" style="fill:${fc}" opacity="${act||!L?1:dim}">${s.n}</text>`;
+  h+=`<text x="${tx}" y="${ty}" font-size="${act?13:11.5}" font-weight="${act?700:400}" text-anchor="${an}" style="fill:${act?"var(--ink)":"var(--muted)"}" opacity="${o}">${s.n}</text>`;
  }
- svg.innerHTML=h;
+ svg.innerHTML=h+dots;
+ legsEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===cur));
 }
-legsEl.innerHTML=LEGS.map((l,i)=>`<li><button type="button" data-i="${i+1}" aria-pressed="false"><span class="n">${i+1}</span><span><b><span class="line ${l.line[0]}">${l.line[1]}</span>${(l.extra||[]).map(e=>`<span class="line ${e}">${e==="lo"?"橘線":"紅線"}</span>`).join("")}${l.t}</b><span class="d">${l.d}</span></span></button></li>`).join("");
-function setLeg(i){cur=cur===i?0:i;legsEl.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===cur));drawMap()}
-legsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)setLeg(+b.dataset.i)});
-document.querySelectorAll(".golink").forEach(b=>b.addEventListener("click",()=>{cur=0;setLeg(+b.dataset.leg);document.getElementById("map").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}));
-drawMap();
+legsEl.innerHTML=LEGS.map((l,i)=>`<li><button type="button" data-i="${i+1}" aria-pressed="false"><span class="n">${i+1}</span><span><b>${[l.line].concat(l.extra||[]).map(x=>`<span class="line ${x[0]}">${x[1]}</span>`).join("")}${l.t}</b><span class="d">${l.d}</span></span></button></li>`).join("");
+let auto=!RM,timer=null,mapVisible=false;
+function step(){cur=cur%LEGS.length+1;drawMap()}
+function sched(){clearInterval(timer);timer=null;if(auto&&mapVisible)timer=setInterval(step,3600);playBtn.textContent=auto?"暫停播放":"自動播放"}
+function stopAuto(){auto=false;sched()}
+playBtn.addEventListener("click",()=>{auto=!auto;if(auto)step();sched()});
+legsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stopAuto();const i=+b.dataset.i;cur=cur===i?0:i;drawMap()});
+document.querySelectorAll(".golink").forEach(b=>b.addEventListener("click",()=>{stopAuto();cur=+b.dataset.leg;drawMap();document.getElementById("map").scrollIntoView({behavior:RM?"auto":"smooth"})}));
+const mapIO=new IntersectionObserver(es=>{mapVisible=es[0].isIntersecting;if(mapVisible&&auto&&!cur)step();sched()},{threshold:.35});
+mapIO.observe(document.querySelector(".mapbox"));
+drawMap();sched();
+
+/* ── 時間軸小輕軌 ── */
+const track=document.getElementById("track"),fill=document.getElementById("railfill"),tram=document.getElementById("tram");
+function rail(){
+ const r=track.getBoundingClientRect(),H=r.height-16;
+ const p=Math.max(0,Math.min(1,(innerHeight*.55-r.top)/H));
+ fill.style.height=(p*H)+"px";tram.style.transform=`translateY(${p*H}px)`;
+}
+addEventListener("scroll",rail,{passive:true});addEventListener("resize",rail);rail();
+/* 出發當天標示「現在」 */
+{const tw=new Date(Date.now()+8*3600e3);
+ if(tw.getUTCFullYear()===2026&&tw.getUTCMonth()===11&&tw.getUTCDate()===6){
+  const mins=tw.getUTCHours()*60+tw.getUTCMinutes();let last=null;
+  track.querySelectorAll(".tl li").forEach(li=>{const [h,m]=li.querySelector("time").textContent.split(":").map(Number);if(h*60+m<=mins)last=li});
+  if(last)last.classList.add("now");
+ }}
 
 /* ── 打卡景點 ── */
+const ICON={
+ dome:`<path d="M6,38 a18,18 0 0 1 36,0z" fill="#fff"/><path d="M24,20 v18 M12,26 l12,12 M36,26 l-12,12" stroke-width="2" style="stroke:var(--line)"/><path d="M6,38 a18,18 0 0 1 9,-15.6 L24,38z" style="fill:var(--r)" opacity=".8"/><path d="M15,22.4 a18,18 0 0 1 18,0 L24,38z" style="fill:var(--sun)"/><path d="M33,22.4 a18,18 0 0 1 9,15.6 H24z" style="fill:var(--sea)" opacity=".8"/><rect x="4" y="37" width="40" height="4" rx="2" style="fill:var(--ink)"/>`,
+ bowl:`<path d="M6,22 h36 a18,16 0 0 1 -36,0z" fill="#fff"/><path d="M16,16 q-3,-5 0,-10 M24,16 q-3,-5 0,-10 M32,16 q-3,-5 0,-10" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="29" r="2" style="fill:var(--ink)"/><circle cx="30" cy="29" r="2" style="fill:var(--ink)"/><path d="M21,33 q3,3 6,0" fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--ink)"/>`,
+ book:`<path d="M24,12 C18,8 10,8 5,10 V38 C10,36 18,36 24,40z" fill="#fff"/><path d="M24,12 C30,8 38,8 43,10 V38 C38,36 30,36 24,40z" fill="#fff" opacity=".85"/><path d="M10,18 h9 M10,23 h9 M29,18 h9 M29,23 h9" stroke-width="2" stroke-linecap="round" style="stroke:var(--o)"/>`,
+ shed:`<path d="M5,40 V20 l9,-8 v8 l9,-8 v8 l9,-8 v8 l9,-8 V40z" fill="#fff"/><rect x="19" y="28" width="10" height="12" rx="2" style="fill:var(--sea)"/>`,
+ bridge:`<path d="M14,40 C11,28 14,16 22,8 L25,10 C19,17 17,28 19,40z" fill="#fff"/><path d="M22,12 L42,38 M20,20 L36,38 M19,28 L30,38" stroke="#fff" stroke-width="1.6"/><rect x="6" y="37" width="38" height="5" rx="2.5" fill="#fff"/>`,
+ brick:`<path d="M5,40 V20 l8,-7 8,7 8,-7 8,7 8,-7 V40z" fill="#fff"/><path d="M11,40 v-9 a4,4 0 0 1 8,0 v9z M29,40 v-9 a4,4 0 0 1 8,0 v9z" style="fill:var(--brick)"/>`,
+ whale:`<path d="M5,36 C5,24 14,16 27,17 C36,18 40,24 40,30 L46,24 L45,36z" fill="#fff"/><circle cx="14" cy="27" r="2.2" style="fill:var(--ink)"/><path d="M13,32 q4,3 8,0" fill="none" stroke-width="2" stroke-linecap="round" style="stroke:var(--ink)"/><circle cx="24" cy="10" r="2.5" fill="#fff"/><circle cx="29" cy="7" r="2" fill="#fff"/>`,
+ tree:`<path d="M24,4 l11,14 h-6 l9,12 h-7 l8,10 H9 l8,-10 h-7 l9,-12 h-6z" fill="#fff"/><circle cx="21" cy="22" r="2.2" style="fill:var(--sun)"/><circle cx="28" cy="30" r="2.2" style="fill:var(--sun)"/><circle cx="19" cy="36" r="2.2" style="fill:var(--sun)"/>`
+};
 const SPOTS=[
- {n:"美麗島站・光之穹頂",c:"--r",when:"上午・轉車時",q:"美麗島站",img:"美麗島站 光之穹頂",about:"義大利藝術家水仙大師用彩色玻璃拼成的大型穹頂，直徑約 30 公尺，常被選為世界最美地鐵站之一。主題是人的一生：水、土、光、火。",todo:["站在穹頂正中央往上拍","用廣角從手扶梯旁拍整片穹頂","四根大柱子也是彩繪玻璃"]},
- {n:"鹽埕老街區",c:"--o",when:"中午",q:"鹽埕埔站",img:"高雄 鹽埕 老街",about:"日治時期填海造陸的鹽田區，戰後是高雄最熱鬧的商業區，舶來品、委託行、老餐館都集中在這裡。現在是老字號小吃和新潮小店混在一起。",todo:["吃鴨肉飯、筒仔米糕等老店","逛新樂街、大溝頂一帶的老商場","拍老街屋和懷舊招牌"]},
- {n:"高雄漫畫圖書館",c:"--o",when:"中午・可選",q:"高雄漫畫圖書館 中正四路274號",img:"高雄漫畫圖書館",about:"2026 年 11 月 12 日開幕，由舊高雄國際會議中心改建、市圖鹽埕分館遷入，漫畫約 3.2 萬冊、占館藏一半，館內也有餐飲，免費參觀。",todo:["拍挑高的漫畫書牆","找一本台灣原創漫畫坐下來翻","下雨天的室內備案"]},
- {n:"駁二藝術特區",c:"--sea",when:"下午",q:"駁二藝術特區",img:"駁二藝術特區 大勇區",about:"原本是高雄港第二號接駁碼頭的倉庫群，2000 年代轉型為藝術特區，分成大勇、大義、蓬萊三區，倉庫裡有展覽、文創店，戶外有大型裝置藝術，免費入園。",todo:["大勇區倉庫牆面與巨型公仔","12 月週末 14:00–20:00 的市集","鐵道旁的草地和舊鐵軌"]},
- {n:"大港橋",c:"--sea",when:"15:00 開合",q:"大港橋 高雄",img:"大港橋 旋轉",about:"2020 年啟用，長約 110 公尺，是亞洲最長的跨港旋轉橋。白色橋塔像揚起的船帆，每天 15:00 會水平旋轉開合給船通過，晚上打燈。",todo:["15:00 看整座橋轉開","站上橋中間拍港口兩側","晚上回頭看白色橋塔亮燈"]},
- {n:"棧貳庫 KW2",c:"--sea",when:"下午",q:"棧貳庫 KW2",img:"棧貳庫 KW2",about:"日治時期的港口倉庫改建而成的商場，紅磚倉庫裡有伴手禮、選物店和餐廳，靠水那側是看港口、看大港橋的好位置。",todo:["從岸邊拍大港橋全景","挑台灣在地伴手禮","坐在港邊喝咖啡"]},
- {n:"高雄流行音樂中心",c:"--pink",when:"傍晚",q:"高雄流行音樂中心",img:"高雄流行音樂中心 鯨魚堤岸",about:"沿著港邊的一整片音樂園區，白色六角形的「珊瑚礁群」、像鯨魚的「鯨魚堤岸」和大型表演廳「海音館」都很上鏡，每年 3 月的大港開唱就在這裡。",todo:["鯨魚堤岸、珊瑚礁群建築","港邊看夕陽","入夜後建築亮燈"]},
- {n:"粉紅聖誕樹・下酒祭",c:"--pink",when:"17:30 後",q:"高雄流行音樂中心 海風廣場",img:"高流 粉紅聖誕樹",about:"高流 2026 聖誕趴的 17 公尺粉紅聖誕樹，超過 6 萬顆燈泡，旁邊還有旋轉木馬和金色雪橇裝置。12/5–12/6 海風廣場同時有下酒祭，50 多攤台日美食加現場演出。",todo:["18:00 起每 30 分鐘的燈光音樂秀","金色雪橇、旋轉木馬拍照","在下酒祭吃晚餐、聽現場演出"]}
+ {n:"美麗島站・光之穹頂",ic:"dome",c:"--r",when:"上午・轉車時",q:"美麗島站",img:"美麗島站 光之穹頂",about:"義大利藝術家水仙大師用彩色玻璃拼成的大型穹頂，直徑約 30 公尺，常被選為世界最美地鐵站之一。主題是人的一生：水、土、光、火。",todo:["站在穹頂正中央往上拍","用廣角從手扶梯旁拍整片穹頂","四根大柱子也是彩繪玻璃"]},
+ {n:"鹽埕老街區",ic:"bowl",c:"--o",when:"中午",q:"鹽埕埔站",img:"高雄 鹽埕 老街",about:"日治時期填海造陸的鹽田區，戰後是高雄最熱鬧的商業區，舶來品、委託行、老餐館都集中在這裡。現在是老字號小吃和新潮小店混在一起。",todo:["吃鴨肉飯、筒仔米糕等老店","逛新樂街、大溝頂一帶的老商場","拍老街屋和懷舊招牌"]},
+ {n:"高雄漫畫圖書館",ic:"book",c:"--o",when:"中午・可選",q:"高雄漫畫圖書館 中正四路274號",img:"高雄漫畫圖書館",about:"2026 年 11 月 12 日開幕，由舊高雄國際會議中心改建、市圖鹽埕分館遷入，漫畫約 3.2 萬冊、占館藏一半，館內也有餐飲，免費參觀。",todo:["拍挑高的漫畫書牆","找一本台灣原創漫畫坐下來翻","下雨天的室內備案"]},
+ {n:"駁二藝術特區",ic:"shed",c:"--sea",when:"下午",q:"駁二藝術特區",img:"駁二藝術特區 大勇區",about:"原本是高雄港第二號接駁碼頭的倉庫群，2000 年代轉型為藝術特區，分成大勇、大義、蓬萊三區，倉庫裡有展覽、文創店，戶外有大型裝置藝術，免費入園。",todo:["大勇區倉庫牆面與巨型公仔","12 月週末 14:00–20:00 的市集","鐵道旁的草地和舊鐵軌"]},
+ {n:"大港橋",ic:"bridge",c:"--sea",when:"15:00 開合",q:"大港橋 高雄",img:"大港橋 旋轉",about:"2020 年啟用，長約 110 公尺，是亞洲最長的跨港旋轉橋。白色橋塔像揚起的船帆，每天 15:00 會水平旋轉開合給船通過，晚上打燈。",todo:["15:00 看整座橋轉開","站上橋中間拍港口兩側","晚上回頭看白色橋塔亮燈"]},
+ {n:"棧貳庫 KW2",ic:"brick",c:"--sea",when:"下午",q:"棧貳庫 KW2",img:"棧貳庫 KW2",about:"日治時期的港口倉庫改建而成的商場，紅磚倉庫裡有伴手禮、選物店和餐廳，靠水那側是看港口、看大港橋的好位置。",todo:["從岸邊拍大港橋全景","挑台灣在地伴手禮","坐在港邊喝咖啡"]},
+ {n:"高雄流行音樂中心",ic:"whale",c:"--pink",when:"傍晚",q:"高雄流行音樂中心",img:"高雄流行音樂中心 鯨魚堤岸",about:"沿著港邊的一整片音樂園區，白色六角形的「珊瑚礁群」、像鯨魚的「鯨魚堤岸」和大型表演廳「海音館」都很上鏡，每年 3 月的大港開唱就在這裡。",todo:["鯨魚堤岸、珊瑚礁群建築","港邊看夕陽","入夜後建築亮燈"]},
+ {n:"粉紅聖誕樹・下酒祭",ic:"tree",c:"--pink",when:"17:30 後",q:"高雄流行音樂中心 海風廣場",img:"高流 粉紅聖誕樹",about:"高流 2026 聖誕趴的 17 公尺粉紅聖誕樹，超過 6 萬顆燈泡，旁邊還有旋轉木馬和金色雪橇裝置。12/5–12/6 海風廣場同時有下酒祭，50 多攤台日美食加現場演出。",todo:["18:00 起每 30 分鐘的燈光音樂秀","金色雪橇、旋轉木馬拍照","在下酒祭吃晚餐、聽現場演出"]}
 ];
-document.getElementById("spotCards").innerHTML=SPOTS.map((s,i)=>`<article class="spot" id="spot-${i}"><span class="tagline"><i style="background:var(${s.c})"></i>${s.when}</span><h3>${s.n}</h3><p>${s.about}</p><ul>${s.todo.map(t=>`<li>${t}</li>`).join("")}</ul><div class="links"><a class="photo" href="${gi(s.img)}" target="_blank" rel="noopener">看照片 ↗</a><a href="${gm(s.q)}" target="_blank" rel="noopener">導航 ↗</a></div></article>`).join("");
+const spotEl=document.getElementById("spotCards");
+spotEl.innerHTML=SPOTS.map((s,i)=>`<article class="spot rv" style="transition-delay:${(i%2)*80}ms"><div class="top"><span class="pic" style="background:var(${s.c})"><svg viewBox="0 0 48 48">${ICON[s.ic]}</svg></span><div><span class="when">${s.when}</span><h3>${s.n}</h3></div></div><p>${s.about}</p><ul>${s.todo.map(t=>`<li>${t}</li>`).join("")}</ul><div class="links"><a class="photo" href="${gi(s.img)}" target="_blank" rel="noopener">看照片 ↗</a><a href="${gm(s.q)}" target="_blank" rel="noopener">導航 ↗</a></div></article>`).join("");
+watch(spotEl);
 
 /* ── 小吃 ── */
+const FI={
+ "午餐":[`var(--yellow-soft)`,`<path d="M3,11 h20 a10,9 0 0 1 -20,0z" style="fill:var(--o)"/><path d="M9,8 q-2,-3 0,-6 M15,8 q-2,-3 0,-6" fill="none" stroke-width="1.8" stroke-linecap="round" style="stroke:var(--o)"/>`],
+ "點心飲料":[`var(--pink-soft)`,`<path d="M7,8 h12 l-2,15 h-8z" style="fill:var(--pink)"/><path d="M15,8 l3,-6" stroke-width="2" stroke-linecap="round" style="stroke:var(--ink)"/><circle cx="11" cy="19" r="1.3" fill="#fff"/><circle cx="14.5" cy="17" r="1.3" fill="#fff"/>`],
+ "晚餐":[`var(--sea-soft)`,`<rect x="7" y="4" width="12" height="16" rx="6" style="fill:var(--r)"/><path d="M7,12 h12" stroke="#fff" stroke-width="1.5"/><path d="M13,20 v4 M11,2 h4" stroke-width="2" stroke-linecap="round" style="stroke:var(--ink)"/>`]
+};
 const FOOD=[
  {k:"午餐",n:"鴨肉珍",dish:"鴨肉飯 小 60／大 70 元",hr:"10:00–20:20，週二休",addr:"五福四路258號"},
  {k:"午餐",n:"北港蔡三代筒仔米糕",bib:1,dish:"筒仔米糕 50 元＋蒸蛋湯 50 元",hr:"12:00–20:00，週三休",addr:"河西路167號"},
@@ -380,7 +601,7 @@ const KINDS=["全部","午餐","點心飲料","晚餐"];let fk="全部";
 const fc=document.getElementById("foodChips"),fl=document.getElementById("foodList");
 function drawFood(){
  fc.innerHTML=KINDS.map(k=>`<button class="chip" type="button" data-k="${k}" aria-pressed="${k===fk}">${k}</button>`).join("");
- fl.innerHTML=FOOD.filter(f=>fk==="全部"||f.k===fk).map(f=>`<li><span class="nm"><span>${esc(f.n)}${f.bib?'<span class="bib">必比登</span>':""}</span><a href="${gm(f.q||("高雄 鹽埕 "+f.n))}" target="_blank" rel="noopener">導航 ↗</a></span><span class="dish">${esc(f.dish)}</span><span class="hr">${esc(f.hr)} ・ ${esc(f.addr)}</span></li>`).join("");
+ fl.innerHTML=FOOD.filter(f=>fk==="全部"||f.k===fk).map((f,i)=>`<li style="animation-delay:${i*40}ms"><span class="ico" style="background:${FI[f.k][0]}"><svg viewBox="0 0 26 26">${FI[f.k][1]}</svg></span><span class="nm"><span>${esc(f.n)}${f.bib?'<span class="bib">必比登</span>':""}</span><a href="${gm(f.q||("高雄 鹽埕 "+f.n))}" target="_blank" rel="noopener">導航 ↗</a></span><span class="dish">${esc(f.dish)}</span><span class="hr">${esc(f.hr)} ・ ${esc(f.addr)}</span></li>`).join("");
 }
 fc.addEventListener("click",e=>{const b=e.target.closest("button");if(b){fk=b.dataset.k;drawFood()}});
 drawFood();
@@ -388,10 +609,15 @@ drawFood();
 /* ── 清單 ── */
 const ITEMS=["回程高鐵票（21:00 左營 → 台北）","一卡通或悠遊卡（先儲值）","手機充飽＋行動電源","好走的鞋","薄外套（港邊晚上風大）","帽子、墨鏡、防曬乳","現金零錢（老店多只收現金）","環保袋（裝市集戰利品）","面紙、濕紙巾","寄物櫃號碼拍照存起來"];
 const KEY="kaohsiung-check-v1";let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-const ck=document.getElementById("check"),prog=document.getElementById("prog");
+const ck=document.getElementById("check"),prog=document.getElementById("prog"),barfill=document.getElementById("barfill");
 ck.innerHTML=ITEMS.map((t,i)=>`<li><label><input type="checkbox" id="c${i}" ${saved[i]?"checked":""}><span>${t}</span></label></li>`).join("");
-function upd(){prog.textContent=`已完成 ${ck.querySelectorAll("input:checked").length} / ${ITEMS.length}`}
-ck.addEventListener("change",e=>{saved[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(err){}upd()});
+function upd(){const n=ck.querySelectorAll("input:checked").length;prog.textContent=n===ITEMS.length?`全部準備好了，出發吧！`:`已完成 ${n} / ${ITEMS.length}`;barfill.style.width=(n/ITEMS.length*100)+"%";return n}
+function party(){if(RM)return;const cols=["--r","--o","--g","--sea","--pink","--sun"];
+ for(let i=0;i<60;i++){const s=document.createElement("span");s.className="confetti";
+  s.style.left=Math.random()*100+"vw";s.style.background=`var(${cols[i%cols.length]})`;
+  s.style.setProperty("--x",(Math.random()*160-80)+"px");s.style.setProperty("--r",(Math.random()*720)+"deg");s.style.setProperty("--t",(1.6+Math.random()*1.4)+"s");
+  s.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+ck.addEventListener("change",e=>{saved[e.target.id.slice(1)]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(err){}if(upd()===ITEMS.length&&e.target.checked)party()});
 upd();
 }
 </script>
